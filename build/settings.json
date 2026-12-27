@@ -1,0 +1,24 @@
+{
+ "name": "Sunset Sax",
+ "credits": ["Made from Weresax, an alto sax by Karoryfer Samples (public domain, CC0 1.0).",
+             "https://github.com/sfzinstruments/karoryfer.weresax",
+             "Public domain (CC0 1.0): use it for anything, no credit needed."],
+ "files": ["*_f_rr1_cnd.wav", "*_f_rr2_cnd.wav"],
+ "soft_files": ["*_p_rr1_cnd.wav", "*_p_rr2_cnd.wav"],
+ "seconds": 4.5,
+ "extra_keys": 5,
+
+ "// tone": "a wide, gentle peak that makes it brighter. 0 leaves the sound as it was recorded",
+ "bite_hz": 3000, "bite_db": 8,
+ "// attack": "how far the attack is lifted over the rest of the note, fading within about 0.1 s",
+ "punch_db": 2.5,
+ "// soft": "notes below this velocity are the soft recordings, this much quieter. Near the border the soft ones are made brighter and the loud ones darker by so much, so that there's no step",
+ "soft_below": 60, "soft_db": -2, "soft_brighter_db": 1.5, "loud_darker_db": -3,
+ "// velocity_pct": "how much a softer touch turns the sound down, 0 to 100",
+ "velocity_pct": 60,
+ "// hard": "notes from this velocity slide up into their pitch, from so far below and in so long",
+ "hard_from": 112, "scoop_cents": 120, "scoop_ms": 50,
+ "// movement": "vibrato that every long note has (none, so that a song can draw its own with pitch bends), and how much CC 1 adds",
+ "vibrato_hz": 5.0, "vibrato_cents": 0, "vibrato_more_cents": 30,
+ "reverb_wet": 30, "reverb_size": 75
+}

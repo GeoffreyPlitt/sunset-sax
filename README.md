@@ -6,6 +6,8 @@ A free alto sax for SFZ players: bright, punchy and clean, for solos and lead li
 
 One phrase played softly, normally and hard, then a line from the softest note to the loudest. Also as an [mp3](demo/soft-to-loud.mp3).
 
+https://github.com/user-attachments/assets/928f9985-9d43-4bd3-82c5-36702d34bb3c
+
 ## Install
 
 1. Press **Code › Download ZIP** and unpack it, or clone this repo.

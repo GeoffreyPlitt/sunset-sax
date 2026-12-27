@@ -2,7 +2,9 @@
 
 A free alto sax for SFZ players: bright, punchy and clean, for solos and lead lines. It's made from [Weresax](https://github.com/sfzinstruments/karoryfer.weresax) by Karoryfer Samples, and like Weresax it's in the public domain.
 
-**Listen:** [demo/soft-to-loud.mp3](demo/soft-to-loud.mp3) plays one phrase softly, normally and hard, then a line from the softest note to the loudest.
+## Listen
+
+One phrase played softly, normally and hard, then a line from the softest note to the loudest. Also as an [mp3](demo/soft-to-loud.mp3).
 
 ## Install
 

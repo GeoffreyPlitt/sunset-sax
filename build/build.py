@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the instrument from Weresax's recordings: Sunset Sax.sfz, Sunset Sax Wet.sfz and samples/.
+"""Builds the instrument from Weresax's recordings: Sunset Sax.sfz, Sunset Sax Grit.sfz, both again as Wet, and samples/.
 
     build.py settings.json SAMPLES OUT
 
@@ -7,12 +7,14 @@ SAMPLES is a folder of WAV files, one long note each. OUT must be new or empty. 
 and how far to go, and its comments explain each setting. Another sampled wind instrument works too.
 
 Each note is tuned as a whole, looped, brightened and given a slightly stronger attack. There's no distortion, and the
-pitch isn't corrected from moment to moment: both made the tone rough.
+pitch isn't corrected from moment to moment: both made the tone rough. The Grit version is rough on purpose, but only
+where a note begins.
 """
 import argparse
 import json
 import os
 import sys
+import zlib
 from concurrent.futures import ProcessPoolExecutor
 from glob import glob
 from multiprocessing import get_context
@@ -20,7 +22,7 @@ from multiprocessing import get_context
 import librosa
 import numpy as np
 import soundfile as sf
-from scipy.ndimage import median_filter
+from scipy.ndimage import median_filter, uniform_filter1d
 
 RATE = 44100
 HOP = 256                    # 5.8 ms
@@ -191,6 +193,47 @@ def shaped(samples, attack, s, hard):
     return out, attack
 
 
+def equalize(audio, s, curve):
+    """Filters by a curve of dB at grit_hz, without shifting anything in time."""
+    f = np.fft.rfftfreq(len(audio), 1 / RATE)
+    gain = np.interp(np.log(np.maximum(f, 20)), np.log(s["grit_hz"]), curve)
+    gain -= 48 * np.log2(np.maximum(f, s["grit_hz"][-1]) / s["grit_hz"][-1])
+    return np.fft.irfft(np.fft.rfft(audio) * 10 ** (gain / 20), len(audio))
+
+
+def fading(count, s):
+    """1 at a note's start, and smoothly down to 0 where it's clean."""
+    t = np.arange(count) / RATE
+    return .5 + .5 * np.cos(np.pi * np.clip((t - s["grit_full_s"]) / (s["grit_clean_s"] - s["grit_full_s"]), 0, 1))
+
+
+def gritty(voice, attack, key, s, soft, rng):
+    """A shaped note, brighter and with a rough start, as when a player growls into it: above 1 kHz its loudness shakes, at a
+    third of the note's pitch on the high notes, and unevenly on all of them. That and most of the breath are gone
+    when the note has been held for grit_clean_s."""
+    share = s["grit_soft_pct"] / 100 if soft else 1
+    n = len(voice)
+    padded = np.concatenate([voice, np.zeros(RATE // 2)])    # so that the filters don't wrap the end into the start
+    out = equalize(padded, s, share * np.array(s["grit_tone_db"]))
+    rough = fading(len(out), s)
+
+    def wander(hz):
+        f = np.fft.rfftfreq(len(out), 1 / RATE)
+        y = np.fft.irfft(np.fft.rfft(rng.standard_normal(len(out))) * np.exp(-(f / hz) ** 2), len(out))
+        return y / y.std()
+
+    pitch = librosa.midi_to_hz(key)
+    growl = np.sin(2 * np.pi * pitch / 3 * np.arange(len(out)) / RATE + .5 * wander(12)) * (1 + .4 * wander(4))
+    shake = np.interp(pitch, [560, 610], [.35, 1]) * growl + .55 * wander(110)
+    top = equalize(out, s, np.interp(np.log(s["grit_hz"]), np.log([250, 500, 1000, 2000]), [-60, -36, -6, 0]))
+    loudness = np.sqrt(np.maximum(uniform_filter1d(out ** 2, RATE // 100), 0))
+    air = equalize(rng.standard_normal(len(out)), s, s["grit_breath_db"]) * loudness
+    held = s["grit_breath_held_pct"] / 100
+    out += share * (s["grit"] * rough * np.clip(shake, -1.6, 1.6) * top + (held + (1 - held) * rough) * air)
+    out = out[:n]
+    return out * 10 ** (LEVEL / 20) / np.std(out[attack:attack + RATE])
+
+
 def make(job):
     path, s, soft = job
     audio = read(path)
@@ -209,12 +252,15 @@ def make(job):
     out = {}
     for kind in ("soft",) if soft else ("plain", "hard"):
         voice, starts = shaped(samples, attack, s, kind == "hard")
-        made = loop(voice, starts, key)
-        if made is None:
-            return path, None, None
-        voice, first, last, closes = made
-        out[kind] = {"samples": voice.astype("f4"), "attack": starts, "loop": (first, last),
-                                          "closes": closes}
+        rng = np.random.default_rng(zlib.crc32(f"{os.path.basename(path)} {kind}".encode()))
+        # The gritty one loops only where it's clean, or the grit would come back with each round
+        for name, audio, steady in ((kind, voice, starts), (kind + " grit", gritty(voice, starts, key, s, soft, rng),
+                                                            max(starts, int(s["grit_clean_s"] * RATE)))):
+            made = loop(audio, steady, key)
+            if made is None:
+                return path, None, None
+            audio, first, last, closes = made
+            out[name] = {"samples": audio.astype("f4"), "attack": starts, "loop": (first, last), "closes": closes}
     return path, key, out
 
 
@@ -225,11 +271,15 @@ def tilt(v1, db1, v2, db2):
             f"eq2_vel2gain={slope * 127:.2f}")
 
 
-def write(path, s, keys, spread):
-    lines = [f"// {s['name']}", *(f"// {line}" for line in s["credits"]),
-             f"// Velocity below {s['soft_below']}: the soft recordings. {s['hard_from']} and up: slides up into the note. CC 1: more vibrato. CC 11: loudness and brightness.",
+def write(path, s, keys, spread, grit):
+    """The instrument's two files, dry and wet, clean or with grit."""
+    title = s["name"] + (" Grit" if grit else "")
+    about = ([f"// With grit where a note begins: it fades, and is gone when the note has been held for {s['grit_clean_s']} s."]
+             if grit else [])
+    lines = [f"// {title}", *(f"// {line}" for line in s["credits"]),
+             *about, f"// Velocity below {s['soft_below']}: the soft recordings. {s['hard_from']} and up: slides up into the note. CC 1: more vibrato. CC 11: loudness and brightness.",
              f"// Pitch bend: {BEND} semitones. One note at a time: a note played before the last one ends is slurred.",
-             "<control>", "default_path=samples/", "set_cc1=0 set_cc11=127", "label_cc1=Vibrato label_cc11=Expression",
+             "<control>", f"default_path=samples/{'grit/' if grit else ''}", "set_cc1=0 set_cc11=127", "label_cc1=Vibrato label_cc11=Expression",
              "<global>", f"bend_up={BEND * 100} bend_down=-{BEND * 100}",
              "loop_mode=loop_continuous group=1 off_by=1 off_mode=time off_time=0.045 ampeg_release=0.12",
              f"amp_veltrack={s['velocity_pct']} volume_oncc11=40 volume=-28",
@@ -246,18 +296,18 @@ def write(path, s, keys, spread):
         if kind == "soft":
             lines.append(f"volume={-28 + s['soft_db']} " + tilt(0, 0, softest, s["soft_brighter_db"]))
         elif kind == "plain":
-            lines.append(tilt(softest, s["loud_darker_db"], softest + 40, 0))
+            lines.append(tilt(softest, s["grit_loud_darker_db" if grit else "loud_darker_db"], softest + 40, 0))
         for key, (first, last) in sorted(spread[kind].items()):
-            found = [v[kind] for v in keys[key] if kind in v]
+            found = [v[kind + (" grit" if grit else "")] for v in keys[key] if kind in v]
             lines.append(f"<group> lokey={first} hikey={last} pitch_keycenter={key} seq_length={len(found)}")
             for i, v in enumerate(found, 1):
                 offset = f" offset={v['attack']}" if slurred else ""
                 lines.append(f"<region> sample={v['file']} seq_position={i} loop_start={v['loop'][0]} "
                              f"loop_end={v['loop'][1]}{offset}")
     text = "\n".join(lines) + "\n"
-    with open(os.path.join(path, s["name"] + ".sfz"), "w", encoding="utf-8") as f:
+    with open(os.path.join(path, title + ".sfz"), "w", encoding="utf-8") as f:
         f.write(text)
-    with open(os.path.join(path, s["name"] + " Wet.sfz"), "w", encoding="utf-8") as f:
+    with open(os.path.join(path, title + " Wet.sfz"), "w", encoding="utf-8") as f:
         f.write(text + f"<effect> bus=main type=fverb reverb_type=large_hall reverb_input=100 reverb_dry=100 "
                 f"reverb_wet={s['reverb_wet']} reverb_size={s['reverb_size']} reverb_predelay=0.02 reverb_tone=80 reverb_damp=10\n")
 
@@ -277,7 +327,7 @@ def main(argv=None):
             raise BuildError(f"No files like {' or '.join(patterns)} in {args.samples}")
     if os.path.isdir(args.out) and os.listdir(args.out):
         raise BuildError(f"{args.out} isn't empty")
-    os.makedirs(os.path.join(args.out, "samples"), exist_ok=True)
+    os.makedirs(os.path.join(args.out, "samples", "grit"), exist_ok=True)
     keys = {}
     if len(jobs) < 3:
         answers = map(make, jobs)
@@ -291,13 +341,14 @@ def main(argv=None):
         if voices is None:
             print(f"Left out {os.path.basename(path)}: no steady note in it")
             continue
-        for kind, v in voices.items():
-            take = sum(kind in other for other in keys.get(key, [])) + 1
+        for name, v in voices.items():
+            kind, _, grit = name.partition(" ")
+            take = sum(name in other for other in keys.get(key, [])) + 1
             v["file"] = f"{note_name(key).replace('#', 's')}_{kind}_{take}.wav"
             peak = np.abs(v["samples"]).max()
             if peak > .98:
                 v["samples"] = v["samples"] * .98 / peak
-            sf.write(os.path.join(args.out, "samples", v["file"]), v["samples"], RATE, subtype="PCM_24")
+            sf.write(os.path.join(args.out, "samples", grit, v["file"]), v["samples"], RATE, subtype="PCM_24")
         keys.setdefault(key, []).append(voices)
     spread = {}
     for kind in ("soft", "plain", "hard"):
@@ -305,7 +356,8 @@ def main(argv=None):
         if not have:
             raise BuildError(f"None of the {'soft ' if kind == 'soft' else ''}files has a steady note in it")
         spread[kind] = zones(have, min(keys) - s["extra_keys"], max(keys) + s["extra_keys"])
-    write(args.out, s, keys, spread)
+    for grit in (False, True):
+        write(args.out, s, keys, spread, grit)
     closes = [v["closes"] for takes in keys.values() for t in takes for v in t.values()]
     print(f"{s['name']}: {len(keys)} keys, {note_name(min(keys))} to {note_name(max(keys))}, "
           f"{len(jobs)} files. Loops close to {np.median(closes):.2f}, the worst to {min(closes):.2f}")

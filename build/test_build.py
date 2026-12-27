@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 import unittest
+from glob import glob
 
 import librosa
 import numpy as np
@@ -86,6 +87,26 @@ class Build(unittest.TestCase):
         for kind in ("plain", "hard"):
             self.assertLess(self.rough(self.read(f"D4_{kind}_1.wav")[RATE // 3:]), before + 3)
 
+    def test_grit_is_gone_when_a_note_is_held(self):
+        start, held = slice(int(.1 * RATE), int(.35 * RATE)), slice(int(.8 * RATE), int(1.4 * RATE))
+        for kind in ("soft", "plain", "hard"):
+            clean, grit = self.read(f"D4_{kind}_1.wav"), self.read(f"grit/D4_{kind}_1.wav")
+            self.assertGreater(self.rough(grit[start]), self.rough(clean[start]) + 6)
+            if kind != "soft":    # the soft test note has hardly any overtones to shake: its breath is all there is
+                self.assertGreater(self.rough(grit[start]), self.rough(grit[held]) + 6)
+
+    def test_grit_doesnt_come_back_with_the_loop(self):
+        for wet in ("", " Wet"):
+            with open(os.path.join(self.out, f"Test Grit{wet}.sfz"), encoding="utf-8") as f:
+                sfz = f.read()
+            self.assertIn("default_path=samples/grit/", sfz)
+            self.assertEqual("type=fverb" in sfz, bool(wet))
+            regions = re.findall(r"sample=(\S+) .*loop_start=(\d+)", sfz)
+            self.assertEqual(len(regions), len(re.findall("<region>", self.sfz)))
+            for name, start in regions:
+                self.assertTrue(os.path.exists(os.path.join(self.out, "samples", "grit", name)))
+                self.assertGreater(int(start), SETTINGS["grit_clean_s"] * RATE)
+
     def test_hard_notes_slide_into_the_same_pitch(self):
         pitch = [librosa.hz_to_midi(librosa.yin(self.read(f"D4_{kind}_1.wav").astype("f4"), fmin=200, fmax=450, sr=RATE))
                  for kind in ("plain", "hard")]
@@ -114,7 +135,8 @@ class Build(unittest.TestCase):
         self.assertAlmostEqual(base + more * 100 / 127, 0, delta=.02)
 
     def test_samples_have_no_offset_and_dont_clip(self):
-        for name in os.listdir(os.path.join(self.out, "samples")):
+        folder = os.path.join(self.out, "samples")
+        for name in glob("*.wav", root_dir=folder) + glob("grit/*.wav", root_dir=folder):
             samples = self.read(name)
             self.assertLess(abs(samples.mean()), .002)
             self.assertLess(np.abs(samples).max(), .99)

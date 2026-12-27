@@ -1,6 +1,6 @@
 # Sunset Sax
 
-A free alto sax for SFZ players: bright, punchy and clean, for solos and lead lines. It's made from [Weresax](https://github.com/sfzinstruments/karoryfer.weresax) by Karoryfer Samples, and like Weresax it's in the public domain.
+A free alto sax for SFZ players, for solos and lead lines: bright, punchy and clean, or with some grit. It's made from [Weresax](https://github.com/sfzinstruments/karoryfer.weresax) by Karoryfer Samples, and like Weresax it's in the public domain.
 
 ## Listen
 
@@ -8,12 +8,17 @@ One phrase played softly, normally and hard, then a line from the softest note t
 
 https://github.com/user-attachments/assets/928f9985-9d43-4bd3-82c5-36702d34bb3c
 
+The four versions, one after the other: clean, grit, clean with reverb, grit with reverb. [mp3](demo/four-versions.mp3)
+
 ## Install
 
 1. Press **Code › Download ZIP** and unpack it, or clone this repo.
 2. Open one of these in an SFZ player such as [sfizz](https://sfztools.github.io/sfizz/), and keep `samples/` beside it:
-   - `Sunset Sax.sfz`: dry.
-   - `Sunset Sax Wet.sfz`: with a hall reverb.
+
+   | | Dry | With a hall reverb |
+   |---|---|---|
+   | **Clean** | `Sunset Sax.sfz` | `Sunset Sax Wet.sfz` |
+   | **Grit** | `Sunset Sax Grit.sfz` | `Sunset Sax Grit Wet.sfz` |
 
 It was made and tested with sfizz. Other players may treat the reverb, the brightness or the vibrato differently.
 
@@ -32,6 +37,12 @@ It plays one note at a time. A note that you play before letting go of the last 
 
 **Range:** C#3 to G#5 is recorded, two takes per key that alternate, soft and loud. Five more keys at each end are stretched from the nearest recording. (C4 is middle C, MIDI note 60.)
 
+## Grit
+
+The Grit versions are brighter, with a growl and some breath where each note begins. It fades as you hold the note: half of it is gone after 0.45 seconds and all of the growl after 0.75, so long notes ring out clean. Soft notes get a little less. A slurred note gets its own grit too, but bending a held note doesn't start it again.
+
+Everything else plays the same, so you can swap one version for another.
+
 ## What's different from Weresax
 
 - Only the condenser microphone's recordings are used.
@@ -40,7 +51,7 @@ It plays one note at a time. A note that you play before letting go of the last 
 - Soft and loud notes are matched in level and brightness where they meet.
 - The mapping and the controls are new.
 
-There's no distortion or compression in it.
+There's no distortion or compression in it, in the Grit versions either: their growl is a fast shake in the loudness of the higher overtones.
 
 ## Build it yourself
 
@@ -52,7 +63,7 @@ uv run --no-project --python 3.11 --with-requirements build/requirements.txt \
   python build/build.py build/settings.json karoryfer.weresax/Samples/alto out
 ```
 
-It takes a minute or two. `build/test_build.py` has the tests.
+It takes about two minutes. `build/test_build.py` has the tests.
 
 ## License
 

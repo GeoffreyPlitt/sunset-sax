@@ -115,7 +115,7 @@ volume=-30 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=0.00 eq2_vel2gain=3.1
 <region> sample=Gs5_soft_2.wav seq_position=2 loop_start=38232 loop_end=188548
 <master>
 trigger=first lovel=60 hivel=111
-eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
+volume=-28 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
 <region> sample=Cs3_plain_1.wav seq_position=1 loop_start=54333 loop_end=139605
 <region> sample=Cs3_plain_2.wav seq_position=2 loop_start=64656 loop_end=149932
@@ -214,6 +214,7 @@ eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
 <region> sample=Gs5_plain_2.wav seq_position=2 loop_start=17504 loop_end=102973
 <master>
 trigger=first lovel=112 hivel=127
+volume=-28
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
 <region> sample=Cs3_hard_1.wav seq_position=1 loop_start=50047 loop_end=153137
 <region> sample=Cs3_hard_2.wav seq_position=2 loop_start=60313 loop_end=144954
@@ -411,7 +412,7 @@ volume=-30 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=0.00 eq2_vel2gain=3.1
 <region> sample=Gs5_soft_2.wav seq_position=2 loop_start=38232 loop_end=188548 offset=5733
 <master>
 trigger=legato ampeg_attack=0.030 lovel=60 hivel=127
-eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
+volume=-28 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
 <region> sample=Cs3_plain_1.wav seq_position=1 loop_start=54333 loop_end=139605 offset=5733
 <region> sample=Cs3_plain_2.wav seq_position=2 loop_start=64656 loop_end=149932 offset=5733

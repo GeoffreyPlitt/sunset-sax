@@ -39,7 +39,15 @@ It plays one note at a time. A note that you play before letting go of the last 
 
 ## Grit
 
-The Grit versions are brighter, with a growl and some breath where each note begins. It fades as you hold the note: half of it is gone after 0.45 seconds and all of the growl after 0.75, so long notes ring out clean. Soft notes get a little less. A slurred note gets its own grit too, but bending a held note doesn't start it again.
+The Grit versions are brighter, with a growl and some breath where each note begins. How much depends on how loud you play:
+
+- **Harder notes get more:** hardly any when you play softly, and the most at velocity 127.
+- **Expression (CC 11) turns it down too,** faster than the note itself.
+- **No two notes are quite the same:** each gets a slightly random amount, within 6 dB.
+
+It fades as you hold the note: half of the growl is gone after 0.45 seconds and all of it after 0.75, so long notes ring out clean. A slurred note gets its own grit too, but bending a held note doesn't start it again.
+
+In these versions each note plays two recordings: the clean one, and one in `samples/grit/` with only what the grit adds. So they need two voices per note. To change the amounts, edit `amp_velcurve`, `volume_oncc11` and `amp_random` in the SFZ file, or `build/settings.json`.
 
 Everything else plays the same, so you can swap one version for another.
 

@@ -8,7 +8,8 @@ and how far to go, and its comments explain each setting. Another sampled wind i
 
 Each note is tuned as a whole, looped, brightened and given a slightly stronger attack. There's no distortion, and the
 pitch isn't corrected from moment to moment: both made the tone rough. The Grit version is rough on purpose, but only
-where a note begins.
+where a note begins: it plays a second recording with each clean one, which holds only what the grit adds, so that the
+player can turn it up with the loudness and a little at random.
 """
 import argparse
 import json
@@ -28,6 +29,7 @@ RATE = 44100
 HOP = 256                    # 5.8 ms
 FRAME = 2048
 BEND = 5                     # semitones
+LOUDNESS = 40                # dB that CC 11 goes over
 LEVEL = -20                  # dB RMS of every sample's sustain
 LOWEST, HIGHEST = 80, 1200   # Hz, to look for a note's pitch
 
@@ -208,9 +210,9 @@ def fading(count, s):
 
 
 def gritty(voice, attack, key, s, soft, rng):
-    """A shaped note, brighter and with a rough start, as when a player growls into it: above 1 kHz its loudness shakes, at a
-    third of the note's pitch on the high notes, and unevenly on all of them. That and most of the breath are gone
-    when the note has been held for grit_clean_s."""
+    """What grit adds to a shaped note, to be mixed with it. All of it makes the note brighter, with a rough start, as when a
+    player growls into it: above 1 kHz its loudness shakes, at a third of the note's pitch on the high notes, and
+    unevenly on all of them. That and most of the breath are gone when the note has been held for grit_clean_s."""
     share = s["grit_soft_pct"] / 100 if soft else 1
     n = len(voice)
     padded = np.concatenate([voice, np.zeros(RATE // 2)])    # so that the filters don't wrap the end into the start
@@ -231,7 +233,23 @@ def gritty(voice, attack, key, s, soft, rng):
     held = s["grit_breath_held_pct"] / 100
     out += share * (s["grit"] * rough * np.clip(shake, -1.6, 1.6) * top + (held + (1 - held) * rough) * air)
     out = out[:n]
-    return out * 10 ** (LEVEL / 20) / np.std(out[attack:attack + RATE])
+    return out * 10 ** (LEVEL / 20) / np.std(out[attack:attack + RATE]) - voice
+
+
+def layer(made, key, s, soft, rng):
+    """The grit to play along with a finished, looped note. Its loop is as long as the note's, so that the two stay in step
+    for as long as they're held, but it starts where the growl is over, or the growl would come back with each round."""
+    first, last = made["loop"]
+    length, fade = last + 1 - first, int(.03 * RATE)
+    later = max(0, int(s["grit_clean_s"] * RATE) + fade - first)
+    end = last + 1 + later
+    place = np.arange(end + RATE // 2)                       # the note as it sounds when it's held, and some more for the filters
+    held = made["samples"].astype("f8")[np.where(place > last, first + (place - first) % length, place)]
+    out = gritty(held, made["attack"], key, s, soft, rng)[:end]
+    # The note repeats exactly, but the breath in the grit doesn't
+    ramp = np.linspace(0, 1, fade)
+    out[end - fade:] = out[end - fade:] * (1 - ramp) + out[end - length - fade:end - length] * ramp
+    return {**made, "samples": out.astype("f4"), "loop": (first + later, end - 1)}
 
 
 def make(job):
@@ -252,15 +270,14 @@ def make(job):
     out = {}
     for kind in ("soft",) if soft else ("plain", "hard"):
         voice, starts = shaped(samples, attack, s, kind == "hard")
+        made = loop(voice, starts, key)
+        if made is None:
+            return path, None, None
+        audio, first, last, closes = made
+        audio = audio * min(1, .98 / np.abs(audio).max())
+        out[kind] = {"samples": audio.astype("f4"), "attack": starts, "loop": (first, last), "closes": closes}
         rng = np.random.default_rng(zlib.crc32(f"{os.path.basename(path)} {kind}".encode()))
-        # The gritty one loops only where it's clean, or the grit would come back with each round
-        for name, audio, steady in ((kind, voice, starts), (kind + " grit", gritty(voice, starts, key, s, soft, rng),
-                                                            max(starts, int(s["grit_clean_s"] * RATE)))):
-            made = loop(audio, steady, key)
-            if made is None:
-                return path, None, None
-            audio, first, last, closes = made
-            out[name] = {"samples": audio.astype("f4"), "attack": starts, "loop": (first, last), "closes": closes}
+        out[kind + " grit"] = layer(out[kind], key, s, soft, rng)
     return path, key, out
 
 
@@ -271,18 +288,31 @@ def tilt(v1, db1, v2, db2):
             f"eq2_vel2gain={slope * 127:.2f}")
 
 
+def grit_level(s, volume):
+    """Settings for the grit's regions: more of it the louder the note is, by velocity and by CC 11, and a little at random."""
+    points = []                                              # amp_veltrack=100 with these points sets the gain outright
+    for velocity in sorted({*range(1, 128, 6), *(v for v, _ in s["grit_by_velocity"])}):
+        clean = 1 - s["velocity_pct"] / 100 * (1 - (velocity / 127) ** 2)     # what amp_veltrack does to the note itself
+        share = np.interp(velocity, *zip(*s["grit_by_velocity"])) / 100
+        points.append(f"amp_velcurve_{velocity}={clean * share:.4f}")
+    more, spread = s["grit_expression_db"], s["grit_random_db"]
+    return (f"volume={volume - more - spread / 2:g} volume_oncc11={LOUDNESS + more:g} amp_random={spread:g} "
+            f"amp_veltrack=100 " + " ".join(points))
+
+
 def write(path, s, keys, spread, grit):
     """The instrument's two files, dry and wet, clean or with grit."""
     title = s["name"] + (" Grit" if grit else "")
-    about = ([f"// With grit where a note begins: it fades, and is gone when the note has been held for {s['grit_clean_s']} s."]
+    about = (["// With grit where a note begins: the louder the more, and a little different each time.",
+              f"// It fades, and the growl is gone when the note has been held for {s['grit_clean_s']} s."]
              if grit else [])
     lines = [f"// {title}", *(f"// {line}" for line in s["credits"]),
              *about, f"// Velocity below {s['soft_below']}: the soft recordings. {s['hard_from']} and up: slides up into the note. CC 1: more vibrato. CC 11: loudness and brightness.",
              f"// Pitch bend: {BEND} semitones. One note at a time: a note played before the last one ends is slurred.",
-             "<control>", f"default_path=samples/{'grit/' if grit else ''}", "set_cc1=0 set_cc11=127", "label_cc1=Vibrato label_cc11=Expression",
+             "<control>", "default_path=samples/", "set_cc1=0 set_cc11=127", "label_cc1=Vibrato label_cc11=Expression",
              "<global>", f"bend_up={BEND * 100} bend_down=-{BEND * 100}",
              "loop_mode=loop_continuous group=1 off_by=1 off_mode=time off_time=0.045 ampeg_release=0.12",
-             f"amp_veltrack={s['velocity_pct']} volume_oncc11=40 volume=-28",
+             f"amp_veltrack={s['velocity_pct']} volume_oncc11={LOUDNESS} volume=-28",
              f"lfo01_freq={s['vibrato_hz']} lfo01_pitch={s['vibrato_cents']} lfo01_pitch_oncc1={s['vibrato_more_cents']} "
              "lfo01_delay=0.15 lfo01_fade=0.35",
              "eq1_type=hshelf eq1_freq=2000 eq1_bw=1 eq1_gain=-8 eq1_gain_oncc11=8"]
@@ -291,19 +321,20 @@ def write(path, s, keys, spread, grit):
     parts = [("soft", False, 0, softest - 1), ("plain", False, softest, hard - 1), ("hard", False, hard, 127),
              ("soft", True, 0, softest - 1), ("plain", True, softest, 127)]
     for kind, slurred, low, high in parts:
-        lines += ["<master>", ("trigger=legato ampeg_attack=0.030" if slurred else "trigger=first") + f" lovel={low} hivel={high}"]
+        loud = -28 + (s["soft_db"] if kind == "soft" else 0)
         # The loud notes get darker towards the soft ones, and the soft ones brighter towards the loud: no step between
-        if kind == "soft":
-            lines.append(f"volume={-28 + s['soft_db']} " + tilt(0, 0, softest, s["soft_brighter_db"]))
-        elif kind == "plain":
-            lines.append(tilt(softest, s["grit_loud_darker_db" if grit else "loud_darker_db"], softest + 40, 0))
-        for key, (first, last) in sorted(spread[kind].items()):
-            found = [v[kind + (" grit" if grit else "")] for v in keys[key] if kind in v]
-            lines.append(f"<group> lokey={first} hikey={last} pitch_keycenter={key} seq_length={len(found)}")
-            for i, v in enumerate(found, 1):
-                offset = f" offset={v['attack']}" if slurred else ""
-                lines.append(f"<region> sample={v['file']} seq_position={i} loop_start={v['loop'][0]} "
-                             f"loop_end={v['loop'][1]}{offset}")
+        tone = tilt(0, 0, softest, s["soft_brighter_db"]) if kind == "soft" else \
+            tilt(softest, s["loud_darker_db"], softest + 40, 0) if kind == "plain" else ""
+        for layer_of, level in (("", f"volume={loud}"), (" grit", grit_level(s, loud)))[:1 + grit]:
+            lines += ["<master>", ("trigger=legato ampeg_attack=0.030" if slurred else "trigger=first") + f" lovel={low} hivel={high}",
+                      f"{level} {tone}".rstrip()]
+            for key, (first, last) in sorted(spread[kind].items()):
+                found = [v[kind + layer_of] for v in keys[key] if kind in v]
+                lines.append(f"<group> lokey={first} hikey={last} pitch_keycenter={key} seq_length={len(found)}")
+                for i, v in enumerate(found, 1):
+                    offset = f" offset={v['attack']}" if slurred else ""
+                    lines.append(f"<region> sample={'grit/' if layer_of else ''}{v['file']} seq_position={i} "
+                                 f"loop_start={v['loop'][0]} loop_end={v['loop'][1]}{offset}")
     text = "\n".join(lines) + "\n"
     with open(os.path.join(path, title + ".sfz"), "w", encoding="utf-8") as f:
         f.write(text)
@@ -345,9 +376,6 @@ def main(argv=None):
             kind, _, grit = name.partition(" ")
             take = sum(name in other for other in keys.get(key, [])) + 1
             v["file"] = f"{note_name(key).replace('#', 's')}_{kind}_{take}.wav"
-            peak = np.abs(v["samples"]).max()
-            if peak > .98:
-                v["samples"] = v["samples"] * .98 / peak
             sf.write(os.path.join(args.out, "samples", grit, v["file"]), v["samples"], RATE, subtype="PCM_24")
         keys.setdefault(key, []).append(voices)
     spread = {}

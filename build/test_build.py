@@ -87,25 +87,58 @@ class Build(unittest.TestCase):
         for kind in ("plain", "hard"):
             self.assertLess(self.rough(self.read(f"D4_{kind}_1.wav")[RATE // 3:]), before + 3)
 
+    def grit(self, kind):
+        """A clean note, the grit that plays along with it, and where that one loops."""
+        with open(os.path.join(self.out, "Test Grit.sfz"), encoding="utf-8") as f:
+            start, end = re.search(rf"sample=grit/D4_{kind}_1.wav .*loop_start=(\d+) loop_end=(\d+)", f.read()).groups()
+        return self.read(f"D4_{kind}_1.wav"), self.read(f"grit/D4_{kind}_1.wav"), int(start), int(end)
+
     def test_grit_is_gone_when_a_note_is_held(self):
         start, held = slice(int(.1 * RATE), int(.35 * RATE)), slice(int(.8 * RATE), int(1.4 * RATE))
         for kind in ("soft", "plain", "hard"):
-            clean, grit = self.read(f"D4_{kind}_1.wav"), self.read(f"grit/D4_{kind}_1.wav")
+            clean, layer, *_ = self.grit(kind)
+            count = min(len(clean), len(layer))
+            grit = clean[:count] + layer[:count]
             self.assertGreater(self.rough(grit[start]), self.rough(clean[start]) + 6)
             if kind != "soft":    # the soft test note has hardly any overtones to shake: its breath is all there is
-                self.assertGreater(self.rough(grit[start]), self.rough(grit[held]) + 6)
+                self.assertGreater(self.rough(grit[start]), self.rough(grit[held]) + 4)    # some breath stays
 
-    def test_grit_doesnt_come_back_with_the_loop(self):
+    def test_grit_stays_in_step_with_its_note(self):
+        for kind in ("soft", "plain", "hard"):
+            clean, layer, start, end = self.grit(kind)
+            first, last = map(int, re.search(rf"sample=D4_{kind}_1.wav .*loop_start=(\d+) loop_end=(\d+)", self.sfz).groups())
+            self.assertEqual(end - start, last - first)
+            self.assertEqual(end, len(layer) - 1)
+            self.assertGreater(start, SETTINGS["grit_clean_s"] * RATE)    # or the growl would come back with the loop
+            self.assertLess(abs(layer[start] - layer[end]), .02)
+
+    def test_each_clean_note_has_its_grit(self):
         for wet in ("", " Wet"):
             with open(os.path.join(self.out, f"Test Grit{wet}.sfz"), encoding="utf-8") as f:
                 sfz = f.read()
-            self.assertIn("default_path=samples/grit/", sfz)
             self.assertEqual("type=fverb" in sfz, bool(wet))
-            regions = re.findall(r"sample=(\S+) .*loop_start=(\d+)", sfz)
-            self.assertEqual(len(regions), len(re.findall("<region>", self.sfz)))
-            for name, start in regions:
+            where, notes = "", {"": [], "grit/": []}
+            for line in sfz.splitlines():
+                if line.startswith(("trigger=", "<group>")):
+                    where = line if line.startswith("trigger=") else where.split(" <")[0] + " " + line
+                elif found := re.match(r"<region> sample=(grit/)?(\S+) (seq_position=\d+)", line):
+                    notes[found[1] or ""].append((where, found[2], found[3]))
+            self.assertEqual(notes[""], notes["grit/"])
+            self.assertEqual(len(notes[""]), len(re.findall("<region>", self.sfz)))
+            for _, name, _ in notes[""]:
                 self.assertTrue(os.path.exists(os.path.join(self.out, "samples", "grit", name)))
-                self.assertGreater(int(start), SETTINGS["grit_clean_s"] * RATE)
+
+    def test_louder_notes_get_more_grit(self):
+        level = build.grit_level(SETTINGS, -28)
+        for velocity, share in SETTINGS["grit_by_velocity"]:
+            gain = float(re.search(rf"amp_velcurve_{velocity}=(\S+)", level)[1])
+            clean = 1 - SETTINGS["velocity_pct"] / 100 * (1 - (velocity / 127) ** 2)
+            self.assertAlmostEqual(gain / clean, share / 100, delta=.001)
+        volume, expression, spread = (float(re.search(rf"(?:^| ){name}=(\S+)", level)[1]) for name in ("volume", "volume_oncc11", "amp_random"))
+        # With CC 11 all the way up and the middle of what's random, it's as loud as its note but for the velocity
+        self.assertAlmostEqual(volume + expression + spread / 2, -28 + build.LOUDNESS)
+        self.assertGreater(expression, build.LOUDNESS)
+        self.assertGreater(spread, 0)
 
     def test_hard_notes_slide_into_the_same_pitch(self):
         pitch = [librosa.hz_to_midi(librosa.yin(self.read(f"D4_{kind}_1.wav").astype("f4"), fmin=200, fmax=450, sr=RATE))

@@ -2,11 +2,12 @@
 // Made from Weresax, an alto sax by Karoryfer Samples (public domain, CC0 1.0).
 // https://github.com/sfzinstruments/karoryfer.weresax
 // Public domain (CC0 1.0): use it for anything, no credit needed.
-// With grit where a note begins: it fades, and is gone when the note has been held for 0.75 s.
+// With grit where a note begins: the louder the more, and a little different each time.
+// It fades, and the growl is gone when the note has been held for 0.75 s.
 // Velocity below 60: the soft recordings. 112 and up: slides up into the note. CC 1: more vibrato. CC 11: loudness and brightness.
 // Pitch bend: 5 semitones. One note at a time: a note played before the last one ends is slurred.
 <control>
-default_path=samples/grit/
+default_path=samples/
 set_cc1=0 set_cc11=127
 label_cc1=Vibrato label_cc11=Expression
 <global>
@@ -19,493 +20,989 @@ eq1_type=hshelf eq1_freq=2000 eq1_bw=1 eq1_gain=-8 eq1_gain_oncc11=8
 trigger=first lovel=0 hivel=59
 volume=-30 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=0.00 eq2_vel2gain=3.18
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
-<region> sample=Cs3_soft_1.wav seq_position=1 loop_start=44059 loop_end=116923
-<region> sample=Cs3_soft_2.wav seq_position=2 loop_start=48475 loop_end=121343
+<region> sample=Cs3_soft_1.wav seq_position=1 loop_start=33692 loop_end=118965
+<region> sample=Cs3_soft_2.wav seq_position=2 loop_start=64660 loop_end=170301
 <group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
-<region> sample=D3_soft_1.wav seq_position=1 loop_start=57243 loop_end=154852
-<region> sample=D3_soft_2.wav seq_position=2 loop_start=48409 loop_end=121391
+<region> sample=D3_soft_1.wav seq_position=1 loop_start=49118 loop_end=134414
+<region> sample=D3_soft_2.wav seq_position=2 loop_start=49117 loop_end=143422
 <group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
-<region> sample=Ds3_soft_1.wav seq_position=1 loop_start=74862 loop_end=162175
-<region> sample=Ds3_soft_2.wav seq_position=2 loop_start=43928 loop_end=116782
+<region> sample=Ds3_soft_1.wav seq_position=1 loop_start=64562 loop_end=163498
+<region> sample=Ds3_soft_2.wav seq_position=2 loop_start=49068 loop_end=134396
 <group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
-<region> sample=E3_soft_1.wav seq_position=1 loop_start=74813 loop_end=147859
-<region> sample=E3_soft_2.wav seq_position=2 loop_start=83655 loop_end=168476
+<region> sample=E3_soft_1.wav seq_position=1 loop_start=59349 loop_end=148448
+<region> sample=E3_soft_2.wav seq_position=2 loop_start=54182 loop_end=173253
 <group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
-<region> sample=F3_soft_1.wav seq_position=1 loop_start=48234 loop_end=132336
-<region> sample=F3_soft_2.wav seq_position=2 loop_start=57079 loop_end=135121
+<region> sample=F3_soft_1.wav seq_position=1 loop_start=54138 loop_end=164761
+<region> sample=F3_soft_2.wav seq_position=2 loop_start=64475 loop_end=170299
 <group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
-<region> sample=Fs3_soft_1.wav seq_position=1 loop_start=74728 loop_end=147674
-<region> sample=Fs3_soft_2.wav seq_position=2 loop_start=83575 loop_end=188941
+<region> sample=Fs3_soft_1.wav seq_position=1 loop_start=48927 loop_end=143564
+<region> sample=Fs3_soft_2.wav seq_position=2 loop_start=28247 loop_end=187486
 <group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
-<region> sample=G3_soft_1.wav seq_position=1 loop_start=79115 loop_end=155392
-<region> sample=G3_soft_2.wav seq_position=2 loop_start=79111 loop_end=152237
+<region> sample=G3_soft_1.wav seq_position=1 loop_start=64401 loop_end=156655
+<region> sample=G3_soft_2.wav seq_position=2 loop_start=43712 loop_end=133935
 <group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
-<region> sample=Gs3_soft_1.wav seq_position=1 loop_start=48087 loop_end=132397
-<region> sample=Gs3_soft_2.wav seq_position=2 loop_start=56940 loop_end=164613
+<region> sample=Gs3_soft_1.wav seq_position=1 loop_start=38500 loop_end=188645
+<region> sample=Gs3_soft_2.wav seq_position=2 loop_start=59188 loop_end=152208
 <group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
-<region> sample=A3_soft_1.wav seq_position=1 loop_start=70182 loop_end=151164
-<region> sample=A3_soft_2.wav seq_position=2 loop_start=83466 loop_end=162441
+<region> sample=A3_soft_1.wav seq_position=1 loop_start=28110 loop_end=113500
+<region> sample=A3_soft_2.wav seq_position=2 loop_start=59153 loop_end=167595
 <group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
-<region> sample=As3_soft_1.wav seq_position=1 loop_start=74576 loop_end=187530
-<region> sample=As3_soft_2.wav seq_position=2 loop_start=61289 loop_end=134320
+<region> sample=As3_soft_1.wav seq_position=1 loop_start=59120 loop_end=190615
+<region> sample=As3_soft_2.wav seq_position=2 loop_start=59121 loop_end=144451
 <group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
-<region> sample=B3_soft_1.wav seq_position=1 loop_start=74546 loop_end=151334
-<region> sample=B3_soft_2.wav seq_position=2 loop_start=61254 loop_end=143579
+<region> sample=B3_soft_1.wav seq_position=1 loop_start=64267 loop_end=173735
+<region> sample=B3_soft_2.wav seq_position=2 loop_start=59091 loop_end=144452
 <group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
-<region> sample=C4_soft_1.wav seq_position=1 loop_start=34631 loop_end=114361
-<region> sample=C4_soft_2.wav seq_position=2 loop_start=83375 loop_end=171193
+<region> sample=C4_soft_1.wav seq_position=1 loop_start=27997 loop_end=119525
+<region> sample=C4_soft_2.wav seq_position=2 loop_start=64236 loop_end=170259
 <group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
-<region> sample=Cs4_soft_1.wav seq_position=1 loop_start=82662 loop_end=163479
-<region> sample=Cs4_soft_2.wav seq_position=2 loop_start=70052 loop_end=147208
+<region> sample=Cs4_soft_1.wav seq_position=1 loop_start=58407 loop_end=165473
+<region> sample=Cs4_soft_2.wav seq_position=2 loop_start=38319 loop_end=145383
 <group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
-<region> sample=D4_soft_1.wav seq_position=1 loop_start=74457 loop_end=190983
-<region> sample=D4_soft_2.wav seq_position=2 loop_start=52291 loop_end=151859
+<region> sample=D4_soft_1.wav seq_position=1 loop_start=64184 loop_end=180714
+<region> sample=D4_soft_2.wav seq_position=2 loop_start=43470 loop_end=133875
 <group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
-<region> sample=Ds4_soft_1.wav seq_position=1 loop_start=43391 loop_end=134389
-<region> sample=Ds4_soft_2.wav seq_position=2 loop_start=47825 loop_end=120963
+<region> sample=Ds4_soft_1.wav seq_position=1 loop_start=33080 loop_end=118548
+<region> sample=Ds4_soft_2.wav seq_position=2 loop_start=64159 loop_end=153031
 <group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
-<region> sample=E4_soft_1.wav seq_position=1 loop_start=34492 loop_end=107669
-<region> sample=E4_soft_2.wav seq_position=2 loop_start=78847 loop_end=152027
+<region> sample=E4_soft_1.wav seq_position=1 loop_start=33056 loop_end=124294
+<region> sample=E4_soft_2.wav seq_position=2 loop_start=53780 loop_end=160406
 <group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
-<region> sample=F4_soft_1.wav seq_position=1 loop_start=61099 loop_end=157449
-<region> sample=F4_soft_2.wav seq_position=2 loop_start=34486 loop_end=107594
+<region> sample=F4_soft_1.wav seq_position=1 loop_start=64137 loop_end=159981
+<region> sample=F4_soft_2.wav seq_position=2 loop_start=27866 loop_end=113349
 <group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
-<region> sample=Fs4_soft_1.wav seq_position=1 loop_start=78847 loop_end=155373
-<region> sample=Fs4_soft_2.wav seq_position=2 loop_start=47792 loop_end=120971
+<region> sample=Fs4_soft_1.wav seq_position=1 loop_start=58961 loop_end=152177
+<region> sample=Fs4_soft_2.wav seq_position=2 loop_start=48593 loop_end=134048
 <group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
-<region> sample=G4_soft_1.wav seq_position=1 loop_start=52234 loop_end=167805
-<region> sample=G4_soft_2.wav seq_position=2 loop_start=83282 loop_end=174190
+<region> sample=G4_soft_1.wav seq_position=1 loop_start=38240 loop_end=156172
+<region> sample=G4_soft_2.wav seq_position=2 loop_start=64143 loop_end=184192
 <group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
-<region> sample=Gs4_soft_1.wav seq_position=1 loop_start=52225 loop_end=130688
-<region> sample=Gs4_soft_2.wav seq_position=2 loop_start=74407 loop_end=147571
+<region> sample=Gs4_soft_1.wav seq_position=1 loop_start=38227 loop_end=129112
+<region> sample=Gs4_soft_2.wav seq_position=2 loop_start=58958 loop_end=156014
 <group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
-<region> sample=A4_soft_1.wav seq_position=1 loop_start=69962 loop_end=186621
-<region> sample=A4_soft_2.wav seq_position=2 loop_start=83269 loop_end=156432
+<region> sample=A4_soft_1.wav seq_position=1 loop_start=64127 loop_end=187504
+<region> sample=A4_soft_2.wav seq_position=2 loop_start=53768 loop_end=160405
 <group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
-<region> sample=As4_soft_1.wav seq_position=1 loop_start=38921 loop_end=112146
-<region> sample=As4_soft_2.wav seq_position=2 loop_start=61094 loop_end=134218
+<region> sample=As4_soft_1.wav seq_position=1 loop_start=7144 loop_end=92664
+<region> sample=As4_soft_2.wav seq_position=2 loop_start=27865 loop_end=138071
 <group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
-<region> sample=B4_soft_1.wav seq_position=1 loop_start=61093 loop_end=157331
-<region> sample=B4_soft_2.wav seq_position=2 loop_start=74401 loop_end=187447
+<region> sample=B4_soft_1.wav seq_position=1 loop_start=43406 loop_end=158930
+<region> sample=B4_soft_2.wav seq_position=2 loop_start=17505 loop_end=102958
 <group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
-<region> sample=C5_soft_1.wav seq_position=1 loop_start=78835 loop_end=151986
-<region> sample=C5_soft_2.wav seq_position=2 loop_start=38921 loop_end=112075
+<region> sample=C5_soft_1.wav seq_position=1 loop_start=7144 loop_end=115858
+<region> sample=C5_soft_2.wav seq_position=2 loop_start=53772 loop_end=164598
 <group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
-<region> sample=Cs5_soft_1.wav seq_position=1 loop_start=74401 loop_end=180202
-<region> sample=Cs5_soft_2.wav seq_position=2 loop_start=65529 loop_end=181577
+<region> sample=Cs5_soft_1.wav seq_position=1 loop_start=33047 loop_end=130092
+<region> sample=Cs5_soft_2.wav seq_position=2 loop_start=64129 loop_end=184074
 <group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
-<region> sample=D5_soft_1.wav seq_position=1 loop_start=61097 loop_end=134299
-<region> sample=D5_soft_2.wav seq_position=2 loop_start=47794 loop_end=121001
+<region> sample=D5_soft_1.wav seq_position=1 loop_start=43410 loop_end=138908
+<region> sample=D5_soft_2.wav seq_position=2 loop_start=38235 loop_end=123760
 <group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
-<region> sample=Ds5_soft_1.wav seq_position=1 loop_start=69964 loop_end=147069
-<region> sample=Ds5_soft_2.wav seq_position=2 loop_start=83272 loop_end=185965
+<region> sample=Ds5_soft_1.wav seq_position=1 loop_start=58949 loop_end=163622
+<region> sample=Ds5_soft_2.wav seq_position=2 loop_start=64133 loop_end=173775
 <group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
-<region> sample=E5_soft_1.wav seq_position=1 loop_start=78837 loop_end=168477
-<region> sample=E5_soft_2.wav seq_position=2 loop_start=38922 loop_end=124754
+<region> sample=E5_soft_1.wav seq_position=1 loop_start=64133 loop_end=177206
+<region> sample=E5_soft_2.wav seq_position=2 loop_start=27872 loop_end=113362
 <group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
-<region> sample=F5_soft_1.wav seq_position=1 loop_start=56661 loop_end=194293
-<region> sample=F5_soft_2.wav seq_position=2 loop_start=69965 loop_end=166864
+<region> sample=F5_soft_1.wav seq_position=1 loop_start=58952 loop_end=194311
+<region> sample=F5_soft_2.wav seq_position=2 loop_start=38228 loop_end=123695
 <group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
-<region> sample=Fs5_soft_1.wav seq_position=1 loop_start=78833 loop_end=178284
-<region> sample=Fs5_soft_2.wav seq_position=2 loop_start=83275 loop_end=156453
+<region> sample=Fs5_soft_1.wav seq_position=1 loop_start=43406 loop_end=158933
+<region> sample=Fs5_soft_2.wav seq_position=2 loop_start=27868 loop_end=175172
 <group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
-<region> sample=G5_soft_1.wav seq_position=1 loop_start=52228 loop_end=141272
-<region> sample=G5_soft_2.wav seq_position=2 loop_start=61089 loop_end=189708
+<region> sample=G5_soft_1.wav seq_position=1 loop_start=53774 loop_end=143493
+<region> sample=G5_soft_2.wav seq_position=2 loop_start=64120 loop_end=149547
 <group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
-<region> sample=Gs5_soft_1.wav seq_position=1 loop_start=83265 loop_end=171177
-<region> sample=Gs5_soft_2.wav seq_position=2 loop_start=47793 loop_end=171618
+<region> sample=Gs5_soft_1.wav seq_position=1 loop_start=53765 loop_end=151920
+<region> sample=Gs5_soft_2.wav seq_position=2 loop_start=38232 loop_end=188548
+<master>
+trigger=first lovel=0 hivel=59
+volume=-63 volume_oncc11=70 amp_random=6 amp_veltrack=100 amp_velcurve_1=0.0080 amp_velcurve_7=0.0105 amp_velcurve_13=0.0131 amp_velcurve_19=0.0158 amp_velcurve_25=0.0188 amp_velcurve_31=0.0220 amp_velcurve_37=0.0255 amp_velcurve_43=0.0294 amp_velcurve_49=0.0337 amp_velcurve_55=0.0384 amp_velcurve_60=0.0427 amp_velcurve_61=0.0449 amp_velcurve_67=0.0586 amp_velcurve_73=0.0738 amp_velcurve_79=0.0906 amp_velcurve_85=0.1092 amp_velcurve_90=0.1262 amp_velcurve_91=0.1313 amp_velcurve_97=0.1636 amp_velcurve_103=0.1994 amp_velcurve_109=0.2388 amp_velcurve_112=0.2600 amp_velcurve_115=0.2854 amp_velcurve_121=0.3401 amp_velcurve_127=0.4000 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=0.00 eq2_vel2gain=3.18
+<group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
+<region> sample=grit/Cs3_soft_1.wav seq_position=1 loop_start=34398 loop_end=119671
+<region> sample=grit/Cs3_soft_2.wav seq_position=2 loop_start=64660 loop_end=170301
+<group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
+<region> sample=grit/D3_soft_1.wav seq_position=1 loop_start=49118 loop_end=134414
+<region> sample=grit/D3_soft_2.wav seq_position=2 loop_start=49117 loop_end=143422
+<group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
+<region> sample=grit/Ds3_soft_1.wav seq_position=1 loop_start=64562 loop_end=163498
+<region> sample=grit/Ds3_soft_2.wav seq_position=2 loop_start=49068 loop_end=134396
+<group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
+<region> sample=grit/E3_soft_1.wav seq_position=1 loop_start=59349 loop_end=148448
+<region> sample=grit/E3_soft_2.wav seq_position=2 loop_start=54182 loop_end=173253
+<group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
+<region> sample=grit/F3_soft_1.wav seq_position=1 loop_start=54138 loop_end=164761
+<region> sample=grit/F3_soft_2.wav seq_position=2 loop_start=64475 loop_end=170299
+<group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
+<region> sample=grit/Fs3_soft_1.wav seq_position=1 loop_start=48927 loop_end=143564
+<region> sample=grit/Fs3_soft_2.wav seq_position=2 loop_start=34398 loop_end=193637
+<group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
+<region> sample=grit/G3_soft_1.wav seq_position=1 loop_start=64401 loop_end=156655
+<region> sample=grit/G3_soft_2.wav seq_position=2 loop_start=43712 loop_end=133935
+<group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
+<region> sample=grit/Gs3_soft_1.wav seq_position=1 loop_start=38500 loop_end=188645
+<region> sample=grit/Gs3_soft_2.wav seq_position=2 loop_start=59188 loop_end=152208
+<group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
+<region> sample=grit/A3_soft_1.wav seq_position=1 loop_start=34398 loop_end=119788
+<region> sample=grit/A3_soft_2.wav seq_position=2 loop_start=59153 loop_end=167595
+<group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
+<region> sample=grit/As3_soft_1.wav seq_position=1 loop_start=59120 loop_end=190615
+<region> sample=grit/As3_soft_2.wav seq_position=2 loop_start=59121 loop_end=144451
+<group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
+<region> sample=grit/B3_soft_1.wav seq_position=1 loop_start=64267 loop_end=173735
+<region> sample=grit/B3_soft_2.wav seq_position=2 loop_start=59091 loop_end=144452
+<group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
+<region> sample=grit/C4_soft_1.wav seq_position=1 loop_start=34398 loop_end=125926
+<region> sample=grit/C4_soft_2.wav seq_position=2 loop_start=64236 loop_end=170259
+<group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
+<region> sample=grit/Cs4_soft_1.wav seq_position=1 loop_start=58407 loop_end=165473
+<region> sample=grit/Cs4_soft_2.wav seq_position=2 loop_start=38319 loop_end=145383
+<group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
+<region> sample=grit/D4_soft_1.wav seq_position=1 loop_start=64184 loop_end=180714
+<region> sample=grit/D4_soft_2.wav seq_position=2 loop_start=43470 loop_end=133875
+<group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
+<region> sample=grit/Ds4_soft_1.wav seq_position=1 loop_start=34398 loop_end=119866
+<region> sample=grit/Ds4_soft_2.wav seq_position=2 loop_start=64159 loop_end=153031
+<group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
+<region> sample=grit/E4_soft_1.wav seq_position=1 loop_start=34398 loop_end=125636
+<region> sample=grit/E4_soft_2.wav seq_position=2 loop_start=53780 loop_end=160406
+<group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
+<region> sample=grit/F4_soft_1.wav seq_position=1 loop_start=64137 loop_end=159981
+<region> sample=grit/F4_soft_2.wav seq_position=2 loop_start=34398 loop_end=119881
+<group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
+<region> sample=grit/Fs4_soft_1.wav seq_position=1 loop_start=58961 loop_end=152177
+<region> sample=grit/Fs4_soft_2.wav seq_position=2 loop_start=48593 loop_end=134048
+<group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
+<region> sample=grit/G4_soft_1.wav seq_position=1 loop_start=38240 loop_end=156172
+<region> sample=grit/G4_soft_2.wav seq_position=2 loop_start=64143 loop_end=184192
+<group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
+<region> sample=grit/Gs4_soft_1.wav seq_position=1 loop_start=38227 loop_end=129112
+<region> sample=grit/Gs4_soft_2.wav seq_position=2 loop_start=58958 loop_end=156014
+<group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
+<region> sample=grit/A4_soft_1.wav seq_position=1 loop_start=64127 loop_end=187504
+<region> sample=grit/A4_soft_2.wav seq_position=2 loop_start=53768 loop_end=160405
+<group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
+<region> sample=grit/As4_soft_1.wav seq_position=1 loop_start=34398 loop_end=119918
+<region> sample=grit/As4_soft_2.wav seq_position=2 loop_start=34398 loop_end=144604
+<group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
+<region> sample=grit/B4_soft_1.wav seq_position=1 loop_start=43406 loop_end=158930
+<region> sample=grit/B4_soft_2.wav seq_position=2 loop_start=34398 loop_end=119851
+<group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
+<region> sample=grit/C5_soft_1.wav seq_position=1 loop_start=34398 loop_end=143112
+<region> sample=grit/C5_soft_2.wav seq_position=2 loop_start=53772 loop_end=164598
+<group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
+<region> sample=grit/Cs5_soft_1.wav seq_position=1 loop_start=34398 loop_end=131443
+<region> sample=grit/Cs5_soft_2.wav seq_position=2 loop_start=64129 loop_end=184074
+<group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
+<region> sample=grit/D5_soft_1.wav seq_position=1 loop_start=43410 loop_end=138908
+<region> sample=grit/D5_soft_2.wav seq_position=2 loop_start=38235 loop_end=123760
+<group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
+<region> sample=grit/Ds5_soft_1.wav seq_position=1 loop_start=58949 loop_end=163622
+<region> sample=grit/Ds5_soft_2.wav seq_position=2 loop_start=64133 loop_end=173775
+<group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
+<region> sample=grit/E5_soft_1.wav seq_position=1 loop_start=64133 loop_end=177206
+<region> sample=grit/E5_soft_2.wav seq_position=2 loop_start=34398 loop_end=119888
+<group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
+<region> sample=grit/F5_soft_1.wav seq_position=1 loop_start=58952 loop_end=194311
+<region> sample=grit/F5_soft_2.wav seq_position=2 loop_start=38228 loop_end=123695
+<group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
+<region> sample=grit/Fs5_soft_1.wav seq_position=1 loop_start=43406 loop_end=158933
+<region> sample=grit/Fs5_soft_2.wav seq_position=2 loop_start=34398 loop_end=181702
+<group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
+<region> sample=grit/G5_soft_1.wav seq_position=1 loop_start=53774 loop_end=143493
+<region> sample=grit/G5_soft_2.wav seq_position=2 loop_start=64120 loop_end=149547
+<group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
+<region> sample=grit/Gs5_soft_1.wav seq_position=1 loop_start=53765 loop_end=151920
+<region> sample=grit/Gs5_soft_2.wav seq_position=2 loop_start=38232 loop_end=188548
 <master>
 trigger=first lovel=60 hivel=111
-eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-15.00 eq2_vel2gain=19.05
+volume=-28 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
-<region> sample=Cs3_plain_1.wav seq_position=1 loop_start=39644 loop_end=137642
-<region> sample=Cs3_plain_2.wav seq_position=2 loop_start=66135 loop_end=139002
+<region> sample=Cs3_plain_1.wav seq_position=1 loop_start=54333 loop_end=139605
+<region> sample=Cs3_plain_2.wav seq_position=2 loop_start=64656 loop_end=149932
 <group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
-<region> sample=D3_plain_1.wav seq_position=1 loop_start=39575 loop_end=112554
-<region> sample=D3_plain_2.wav seq_position=2 loop_start=83746 loop_end=156728
+<region> sample=D3_plain_1.wav seq_position=1 loop_start=28466 loop_end=113759
+<region> sample=D3_plain_2.wav seq_position=2 loop_start=54281 loop_end=152195
 <group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
-<region> sample=Ds3_plain_1.wav seq_position=1 loop_start=48347 loop_end=188668
-<region> sample=Ds3_plain_2.wav seq_position=2 loop_start=57185 loop_end=135142
+<region> sample=Ds3_plain_1.wav seq_position=1 loop_start=54230 loop_end=147777
+<region> sample=Ds3_plain_2.wav seq_position=2 loop_start=49066 loop_end=134394
 <group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
-<region> sample=E3_plain_1.wav seq_position=1 loop_start=74812 loop_end=151338
-<region> sample=E3_plain_2.wav seq_position=2 loop_start=39447 loop_end=118643
+<region> sample=E3_plain_1.wav seq_position=1 loop_start=64514 loop_end=149869
+<region> sample=E3_plain_2.wav seq_position=2 loop_start=23183 loop_end=128065
 <group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
-<region> sample=F3_plain_1.wav seq_position=1 loop_start=70345 loop_end=143334
-<region> sample=F3_plain_2.wav seq_position=2 loop_start=34967 loop_end=114523
+<region> sample=F3_plain_1.wav seq_position=1 loop_start=28296 loop_end=113657
+<region> sample=F3_plain_2.wav seq_position=2 loop_start=23128 loop_end=115058
 <group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
-<region> sample=Fs3_plain_1.wav seq_position=1 loop_start=74729 loop_end=172946
-<region> sample=Fs3_plain_2.wav seq_position=2 loop_start=57030 loop_end=139989
+<region> sample=Fs3_plain_1.wav seq_position=1 loop_start=54098 loop_end=143732
+<region> sample=Fs3_plain_2.wav seq_position=2 loop_start=59266 loop_end=190617
 <group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
-<region> sample=G3_plain_1.wav seq_position=1 loop_start=78774 loop_end=151225
-<region> sample=G3_plain_2.wav seq_position=2 loop_start=39196 loop_end=190847
+<region> sample=G3_plain_1.wav seq_position=1 loop_start=33201 loop_end=192732
+<region> sample=G3_plain_2.wav seq_position=2 loop_start=32942 loop_end=190668
 <group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
-<region> sample=Gs3_plain_1.wav seq_position=1 loop_start=83499 loop_end=156555
-<region> sample=Gs3_plain_2.wav seq_position=2 loop_start=56938 loop_end=134877
+<region> sample=Gs3_plain_1.wav seq_position=1 loop_start=64360 loop_end=194547
+<region> sample=Gs3_plain_2.wav seq_position=2 loop_start=48842 loop_end=134213
 <group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
-<region> sample=A3_plain_1.wav seq_position=1 loop_start=83466 loop_end=162445
-<region> sample=A3_plain_2.wav seq_position=2 loop_start=83468 loop_end=156631
+<region> sample=A3_plain_1.wav seq_position=1 loop_start=59152 loop_end=167594
+<region> sample=A3_plain_2.wav seq_position=2 loop_start=53981 loop_end=147791
 <group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
-<region> sample=As3_plain_1.wav seq_position=1 loop_start=56859 loop_end=169621
-<region> sample=As3_plain_2.wav seq_position=2 loop_start=61290 loop_end=134322
+<region> sample=As3_plain_1.wav seq_position=1 loop_start=59121 loop_end=190615
+<region> sample=As3_plain_2.wav seq_position=2 loop_start=64298 loop_end=160035
 <group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
-<region> sample=B3_plain_1.wav seq_position=1 loop_start=83403 loop_end=156438
-<region> sample=B3_plain_2.wav seq_position=2 loop_start=52392 loop_end=141322
+<region> sample=B3_plain_1.wav seq_position=1 loop_start=28032 loop_end=138209
+<region> sample=B3_plain_2.wav seq_position=2 loop_start=33208 loop_end=176426
 <group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
-<region> sample=C4_plain_1.wav seq_position=1 loop_start=47924 loop_end=121074
-<region> sample=C4_plain_2.wav seq_position=2 loop_start=34631 loop_end=154141
+<region> sample=C4_plain_1.wav seq_position=1 loop_start=27996 loop_end=113450
+<region> sample=C4_plain_2.wav seq_position=2 loop_start=33174 loop_end=135996
 <group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
-<region> sample=Cs4_plain_1.wav seq_position=1 loop_start=83350 loop_end=171174
-<region> sample=Cs4_plain_2.wav seq_position=2 loop_start=83351 loop_end=156534
+<region> sample=Cs4_plain_1.wav seq_position=1 loop_start=59032 loop_end=144470
+<region> sample=Cs4_plain_2.wav seq_position=2 loop_start=59033 loop_end=144469
 <group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
-<region> sample=D4_plain_1.wav seq_position=1 loop_start=74457 loop_end=147592
-<region> sample=D4_plain_2.wav seq_position=2 loop_start=52290 loop_end=130677
+<region> sample=D4_plain_1.wav seq_position=1 loop_start=53826 loop_end=147685
+<region> sample=D4_plain_2.wav seq_position=2 loop_start=22751 loop_end=134474
 <group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
-<region> sample=Ds4_plain_1.wav seq_position=1 loop_start=83291 loop_end=159400
-<region> sample=Ds4_plain_2.wav seq_position=2 loop_start=65557 loop_end=142943
+<region> sample=Ds4_plain_1.wav seq_position=1 loop_start=27897 loop_end=125695
+<region> sample=Ds4_plain_2.wav seq_position=2 loop_start=64152 loop_end=153018
 <group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
-<region> sample=E4_plain_1.wav seq_position=1 loop_start=52234 loop_end=125417
-<region> sample=E4_plain_2.wav seq_position=2 loop_start=34492 loop_end=107673
+<region> sample=E4_plain_1.wav seq_position=1 loop_start=22693 loop_end=121292
+<region> sample=E4_plain_2.wav seq_position=2 loop_start=17512 loop_end=123872
 <group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
-<region> sample=F4_plain_1.wav seq_position=1 loop_start=83278 loop_end=156524
-<region> sample=F4_plain_2.wav seq_position=2 loop_start=43356 loop_end=122530
+<region> sample=F4_plain_1.wav seq_position=1 loop_start=27869 loop_end=113358
+<region> sample=F4_plain_2.wav seq_position=2 loop_start=53772 loop_end=177270
 <group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
-<region> sample=Fs4_plain_1.wav seq_position=1 loop_start=78839 loop_end=158584
-<region> sample=Fs4_plain_2.wav seq_position=2 loop_start=61099 loop_end=134278
+<region> sample=Fs4_plain_1.wav seq_position=1 loop_start=64135 loop_end=159968
+<region> sample=Fs4_plain_2.wav seq_position=2 loop_start=64137 loop_end=153049
 <group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
-<region> sample=G4_plain_1.wav seq_position=1 loop_start=78835 loop_end=151955
-<region> sample=G4_plain_2.wav seq_position=2 loop_start=34486 loop_end=193890
+<region> sample=G4_plain_1.wav seq_position=1 loop_start=58950 loop_end=163568
+<region> sample=G4_plain_2.wav seq_position=2 loop_start=12324 loop_end=156655
 <group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
-<region> sample=Gs4_plain_1.wav seq_position=1 loop_start=83275 loop_end=191903
-<region> sample=Gs4_plain_2.wav seq_position=2 loop_start=52227 loop_end=125387
+<region> sample=Gs4_plain_1.wav seq_position=1 loop_start=64136 loop_end=194427
+<region> sample=Gs4_plain_2.wav seq_position=2 loop_start=64135 loop_end=156517
 <group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
-<region> sample=A4_plain_1.wav seq_position=1 loop_start=61095 loop_end=175852
-<region> sample=A4_plain_2.wav seq_position=2 loop_start=69964 loop_end=154954
+<region> sample=A4_plain_1.wav seq_position=1 loop_start=58949 loop_end=175109
+<region> sample=A4_plain_2.wav seq_position=2 loop_start=64129 loop_end=156536
 <group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
-<region> sample=As4_plain_1.wav seq_position=1 loop_start=65526 loop_end=142999
-<region> sample=As4_plain_2.wav seq_position=2 loop_start=52224 loop_end=125347
+<region> sample=As4_plain_1.wav seq_position=1 loop_start=64124 loop_end=156450
+<region> sample=As4_plain_2.wav seq_position=2 loop_start=33045 loop_end=130095
 <group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
-<region> sample=B4_plain_1.wav seq_position=1 loop_start=43355 loop_end=128449
-<region> sample=B4_plain_2.wav seq_position=2 loop_start=61096 loop_end=134314
+<region> sample=B4_plain_1.wav seq_position=1 loop_start=33046 loop_end=118497
+<region> sample=B4_plain_2.wav seq_position=2 loop_start=17505 loop_end=102955
 <group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
-<region> sample=C5_plain_1.wav seq_position=1 loop_start=78834 loop_end=161845
-<region> sample=C5_plain_2.wav seq_position=2 loop_start=83277 loop_end=191912
+<region> sample=C5_plain_1.wav seq_position=1 loop_start=64129 loop_end=159953
+<region> sample=C5_plain_2.wav seq_position=2 loop_start=64138 loop_end=194437
 <group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
-<region> sample=Cs5_plain_1.wav seq_position=1 loop_start=78838 loop_end=152020
-<region> sample=Cs5_plain_2.wav seq_position=2 loop_start=61097 loop_end=134282
+<region> sample=Cs5_plain_1.wav seq_position=1 loop_start=58953 loop_end=148286
+<region> sample=Cs5_plain_2.wav seq_position=2 loop_start=53773 loop_end=143508
 <group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
-<region> sample=D5_plain_1.wav seq_position=1 loop_start=65534 loop_end=147302
-<region> sample=D5_plain_2.wav seq_position=2 loop_start=78841 loop_end=165183
+<region> sample=D5_plain_1.wav seq_position=1 loop_start=58956 loop_end=152138
+<region> sample=D5_plain_2.wav seq_position=2 loop_start=53775 loop_end=160390
 <group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
-<region> sample=Ds5_plain_1.wav seq_position=1 loop_start=74394 loop_end=176509
-<region> sample=Ds5_plain_2.wav seq_position=2 loop_start=47789 loop_end=132186
+<region> sample=Ds5_plain_1.wav seq_position=1 loop_start=64123 loop_end=166808
+<region> sample=Ds5_plain_2.wav seq_position=2 loop_start=38224 loop_end=193915
 <group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
-<region> sample=E5_plain_1.wav seq_position=1 loop_start=83273 loop_end=162337
-<region> sample=E5_plain_2.wav seq_position=2 loop_start=43357 loop_end=170194
+<region> sample=E5_plain_1.wav seq_position=1 loop_start=64134 loop_end=153026
+<region> sample=E5_plain_2.wav seq_position=2 loop_start=22687 loop_end=167313
 <group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
-<region> sample=F5_plain_1.wav seq_position=1 loop_start=52226 loop_end=130705
-<region> sample=F5_plain_2.wav seq_position=2 loop_start=38920 loop_end=112092
+<region> sample=F5_plain_1.wav seq_position=1 loop_start=53771 loop_end=173101
+<region> sample=F5_plain_2.wav seq_position=2 loop_start=22684 loop_end=127871
 <group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
-<region> sample=Fs5_plain_1.wav seq_position=1 loop_start=83272 loop_end=191851
-<region> sample=Fs5_plain_2.wav seq_position=2 loop_start=74399 loop_end=147580
+<region> sample=Fs5_plain_1.wav seq_position=1 loop_start=17505 loop_end=102976
+<region> sample=Fs5_plain_2.wav seq_position=2 loop_start=17505 loop_end=109932
 <group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
-<region> sample=G5_plain_1.wav seq_position=1 loop_start=61097 loop_end=134274
-<region> sample=G5_plain_2.wav seq_position=2 loop_start=56663 loop_end=164547
+<region> sample=G5_plain_1.wav seq_position=1 loop_start=48591 loop_end=138698
+<region> sample=G5_plain_2.wav seq_position=2 loop_start=27868 loop_end=168992
 <group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
-<region> sample=Gs5_plain_1.wav seq_position=1 loop_start=74404 loop_end=180162
-<region> sample=Gs5_plain_2.wav seq_position=2 loop_start=69963 loop_end=147096
+<region> sample=Gs5_plain_1.wav seq_position=1 loop_start=58954 loop_end=190514
+<region> sample=Gs5_plain_2.wav seq_position=2 loop_start=17504 loop_end=102973
+<master>
+trigger=first lovel=60 hivel=111
+volume=-61 volume_oncc11=70 amp_random=6 amp_veltrack=100 amp_velcurve_1=0.0080 amp_velcurve_7=0.0105 amp_velcurve_13=0.0131 amp_velcurve_19=0.0158 amp_velcurve_25=0.0188 amp_velcurve_31=0.0220 amp_velcurve_37=0.0255 amp_velcurve_43=0.0294 amp_velcurve_49=0.0337 amp_velcurve_55=0.0384 amp_velcurve_60=0.0427 amp_velcurve_61=0.0449 amp_velcurve_67=0.0586 amp_velcurve_73=0.0738 amp_velcurve_79=0.0906 amp_velcurve_85=0.1092 amp_velcurve_90=0.1262 amp_velcurve_91=0.1313 amp_velcurve_97=0.1636 amp_velcurve_103=0.1994 amp_velcurve_109=0.2388 amp_velcurve_112=0.2600 amp_velcurve_115=0.2854 amp_velcurve_121=0.3401 amp_velcurve_127=0.4000 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
+<group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
+<region> sample=grit/Cs3_plain_1.wav seq_position=1 loop_start=54333 loop_end=139605
+<region> sample=grit/Cs3_plain_2.wav seq_position=2 loop_start=64656 loop_end=149932
+<group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
+<region> sample=grit/D3_plain_1.wav seq_position=1 loop_start=34398 loop_end=119691
+<region> sample=grit/D3_plain_2.wav seq_position=2 loop_start=54281 loop_end=152195
+<group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
+<region> sample=grit/Ds3_plain_1.wav seq_position=1 loop_start=54230 loop_end=147777
+<region> sample=grit/Ds3_plain_2.wav seq_position=2 loop_start=49066 loop_end=134394
+<group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
+<region> sample=grit/E3_plain_1.wav seq_position=1 loop_start=64514 loop_end=149869
+<region> sample=grit/E3_plain_2.wav seq_position=2 loop_start=34398 loop_end=139280
+<group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
+<region> sample=grit/F3_plain_1.wav seq_position=1 loop_start=34398 loop_end=119759
+<region> sample=grit/F3_plain_2.wav seq_position=2 loop_start=34398 loop_end=126328
+<group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
+<region> sample=grit/Fs3_plain_1.wav seq_position=1 loop_start=54098 loop_end=143732
+<region> sample=grit/Fs3_plain_2.wav seq_position=2 loop_start=59266 loop_end=190617
+<group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
+<region> sample=grit/G3_plain_1.wav seq_position=1 loop_start=34398 loop_end=193929
+<region> sample=grit/G3_plain_2.wav seq_position=2 loop_start=34398 loop_end=192124
+<group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
+<region> sample=grit/Gs3_plain_1.wav seq_position=1 loop_start=64360 loop_end=194547
+<region> sample=grit/Gs3_plain_2.wav seq_position=2 loop_start=48842 loop_end=134213
+<group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
+<region> sample=grit/A3_plain_1.wav seq_position=1 loop_start=59152 loop_end=167594
+<region> sample=grit/A3_plain_2.wav seq_position=2 loop_start=53981 loop_end=147791
+<group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
+<region> sample=grit/As3_plain_1.wav seq_position=1 loop_start=59121 loop_end=190615
+<region> sample=grit/As3_plain_2.wav seq_position=2 loop_start=64298 loop_end=160035
+<group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
+<region> sample=grit/B3_plain_1.wav seq_position=1 loop_start=34398 loop_end=144575
+<region> sample=grit/B3_plain_2.wav seq_position=2 loop_start=34398 loop_end=177616
+<group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
+<region> sample=grit/C4_plain_1.wav seq_position=1 loop_start=34398 loop_end=119852
+<region> sample=grit/C4_plain_2.wav seq_position=2 loop_start=34398 loop_end=137220
+<group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
+<region> sample=grit/Cs4_plain_1.wav seq_position=1 loop_start=59032 loop_end=144470
+<region> sample=grit/Cs4_plain_2.wav seq_position=2 loop_start=59033 loop_end=144469
+<group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
+<region> sample=grit/D4_plain_1.wav seq_position=1 loop_start=53826 loop_end=147685
+<region> sample=grit/D4_plain_2.wav seq_position=2 loop_start=34398 loop_end=146121
+<group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
+<region> sample=grit/Ds4_plain_1.wav seq_position=1 loop_start=34398 loop_end=132196
+<region> sample=grit/Ds4_plain_2.wav seq_position=2 loop_start=64152 loop_end=153018
+<group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
+<region> sample=grit/E4_plain_1.wav seq_position=1 loop_start=34398 loop_end=132997
+<region> sample=grit/E4_plain_2.wav seq_position=2 loop_start=34398 loop_end=140758
+<group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
+<region> sample=grit/F4_plain_1.wav seq_position=1 loop_start=34398 loop_end=119887
+<region> sample=grit/F4_plain_2.wav seq_position=2 loop_start=53772 loop_end=177270
+<group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
+<region> sample=grit/Fs4_plain_1.wav seq_position=1 loop_start=64135 loop_end=159968
+<region> sample=grit/Fs4_plain_2.wav seq_position=2 loop_start=64137 loop_end=153049
+<group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
+<region> sample=grit/G4_plain_1.wav seq_position=1 loop_start=58950 loop_end=163568
+<region> sample=grit/G4_plain_2.wav seq_position=2 loop_start=34398 loop_end=178729
+<group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
+<region> sample=grit/Gs4_plain_1.wav seq_position=1 loop_start=64136 loop_end=194427
+<region> sample=grit/Gs4_plain_2.wav seq_position=2 loop_start=64135 loop_end=156517
+<group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
+<region> sample=grit/A4_plain_1.wav seq_position=1 loop_start=58949 loop_end=175109
+<region> sample=grit/A4_plain_2.wav seq_position=2 loop_start=64129 loop_end=156536
+<group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
+<region> sample=grit/As4_plain_1.wav seq_position=1 loop_start=64124 loop_end=156450
+<region> sample=grit/As4_plain_2.wav seq_position=2 loop_start=34398 loop_end=131448
+<group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
+<region> sample=grit/B4_plain_1.wav seq_position=1 loop_start=34398 loop_end=119849
+<region> sample=grit/B4_plain_2.wav seq_position=2 loop_start=34398 loop_end=119848
+<group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
+<region> sample=grit/C5_plain_1.wav seq_position=1 loop_start=64129 loop_end=159953
+<region> sample=grit/C5_plain_2.wav seq_position=2 loop_start=64138 loop_end=194437
+<group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
+<region> sample=grit/Cs5_plain_1.wav seq_position=1 loop_start=58953 loop_end=148286
+<region> sample=grit/Cs5_plain_2.wav seq_position=2 loop_start=53773 loop_end=143508
+<group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
+<region> sample=grit/D5_plain_1.wav seq_position=1 loop_start=58956 loop_end=152138
+<region> sample=grit/D5_plain_2.wav seq_position=2 loop_start=53775 loop_end=160390
+<group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
+<region> sample=grit/Ds5_plain_1.wav seq_position=1 loop_start=64123 loop_end=166808
+<region> sample=grit/Ds5_plain_2.wav seq_position=2 loop_start=38224 loop_end=193915
+<group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
+<region> sample=grit/E5_plain_1.wav seq_position=1 loop_start=64134 loop_end=153026
+<region> sample=grit/E5_plain_2.wav seq_position=2 loop_start=34398 loop_end=179024
+<group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
+<region> sample=grit/F5_plain_1.wav seq_position=1 loop_start=53771 loop_end=173101
+<region> sample=grit/F5_plain_2.wav seq_position=2 loop_start=34398 loop_end=139585
+<group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
+<region> sample=grit/Fs5_plain_1.wav seq_position=1 loop_start=34398 loop_end=119869
+<region> sample=grit/Fs5_plain_2.wav seq_position=2 loop_start=34398 loop_end=126825
+<group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
+<region> sample=grit/G5_plain_1.wav seq_position=1 loop_start=48591 loop_end=138698
+<region> sample=grit/G5_plain_2.wav seq_position=2 loop_start=34398 loop_end=175522
+<group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
+<region> sample=grit/Gs5_plain_1.wav seq_position=1 loop_start=58954 loop_end=190514
+<region> sample=grit/Gs5_plain_2.wav seq_position=2 loop_start=34398 loop_end=119867
 <master>
 trigger=first lovel=112 hivel=127
+volume=-28
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
-<region> sample=Cs3_hard_1.wav seq_position=1 loop_start=57312 loop_end=135266
-<region> sample=Cs3_hard_2.wav seq_position=2 loop_start=66146 loop_end=139013
+<region> sample=Cs3_hard_1.wav seq_position=1 loop_start=50047 loop_end=153137
+<region> sample=Cs3_hard_2.wav seq_position=2 loop_start=60313 loop_end=144954
 <group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
-<region> sample=D3_hard_1.wav seq_position=1 loop_start=39576 loop_end=112555
-<region> sample=D3_hard_2.wav seq_position=2 loop_start=83764 loop_end=156746
+<region> sample=D3_hard_1.wav seq_position=1 loop_start=29455 loop_end=114148
+<region> sample=D3_hard_2.wav seq_position=2 loop_start=44858 loop_end=144574
 <group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
-<region> sample=Ds3_hard_1.wav seq_position=1 loop_start=48351 loop_end=188672
-<region> sample=Ds3_hard_2.wav seq_position=2 loop_start=57193 loop_end=135150
+<region> sample=Ds3_hard_1.wav seq_position=1 loop_start=49940 loop_end=148304
+<region> sample=Ds3_hard_2.wav seq_position=2 loop_start=49941 loop_end=134702
 <group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
-<region> sample=E3_hard_1.wav seq_position=1 loop_start=74827 loop_end=151353
-<region> sample=E3_hard_2.wav seq_position=2 loop_start=39449 loop_end=118645
+<region> sample=E3_hard_1.wav seq_position=1 loop_start=34476 loop_end=170937
+<region> sample=E3_hard_2.wav seq_position=2 loop_start=24200 loop_end=115435
 <group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
-<region> sample=F3_hard_1.wav seq_position=1 loop_start=70357 loop_end=143346
-<region> sample=F3_hard_2.wav seq_position=2 loop_start=34967 loop_end=121088
+<region> sample=F3_hard_1.wav seq_position=1 loop_start=24145 loop_end=135016
+<region> sample=F3_hard_2.wav seq_position=2 loop_start=34423 loop_end=119281
 <group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
-<region> sample=Fs3_hard_1.wav seq_position=1 loop_start=74743 loop_end=172960
-<region> sample=Fs3_hard_2.wav seq_position=2 loop_start=57038 loop_end=139997
+<region> sample=Fs3_hard_1.wav seq_position=1 loop_start=65227 loop_end=150094
+<region> sample=Fs3_hard_2.wav seq_position=2 loop_start=60083 loop_end=190719
 <group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
-<region> sample=G3_hard_1.wav seq_position=1 loop_start=78789 loop_end=151240
-<region> sample=G3_hard_2.wav seq_position=2 loop_start=43539 loop_end=191141
+<region> sample=G3_hard_1.wav seq_position=1 loop_start=18834 loop_end=192314
+<region> sample=G3_hard_2.wav seq_position=2 loop_start=33902 loop_end=190728
 <group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
-<region> sample=Gs3_hard_1.wav seq_position=1 loop_start=83517 loop_end=156573
-<region> sample=Gs3_hard_2.wav seq_position=2 loop_start=56946 loop_end=134885
+<region> sample=Gs3_hard_1.wav seq_position=1 loop_start=65149 loop_end=194486
+<region> sample=Gs3_hard_2.wav seq_position=2 loop_start=49716 loop_end=134662
 <group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
-<region> sample=A3_hard_1.wav seq_position=1 loop_start=83483 loop_end=162462
-<region> sample=A3_hard_2.wav seq_position=2 loop_start=83486 loop_end=156649
+<region> sample=A3_hard_1.wav seq_position=1 loop_start=65115 loop_end=180774
+<region> sample=A3_hard_2.wav seq_position=2 loop_start=65118 loop_end=156924
 <group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
-<region> sample=As3_hard_1.wav seq_position=1 loop_start=56867 loop_end=164710
-<region> sample=As3_hard_2.wav seq_position=2 loop_start=61299 loop_end=134331
+<region> sample=As3_hard_1.wav seq_position=1 loop_start=59939 loop_end=175350
+<region> sample=As3_hard_2.wav seq_position=2 loop_start=44500 loop_end=129450
 <group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
-<region> sample=B3_hard_1.wav seq_position=1 loop_start=83420 loop_end=156455
-<region> sample=B3_hard_2.wav seq_position=2 loop_start=70125 loop_end=143162
+<region> sample=B3_hard_1.wav seq_position=1 loop_start=29020 loop_end=138483
+<region> sample=B3_hard_2.wav seq_position=2 loop_start=49610 loop_end=148363
 <group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
-<region> sample=C4_hard_1.wav seq_position=1 loop_start=47929 loop_end=121079
-<region> sample=C4_hard_2.wav seq_position=2 loop_start=34631 loop_end=154141
+<region> sample=C4_hard_1.wav seq_position=1 loop_start=28984 loop_end=113932
+<region> sample=C4_hard_2.wav seq_position=2 loop_start=34134 loop_end=119088
 <group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
-<region> sample=Cs4_hard_1.wav seq_position=1 loop_start=83367 loop_end=159418
-<region> sample=Cs4_hard_2.wav seq_position=2 loop_start=83368 loop_end=156551
+<region> sample=Cs4_hard_1.wav seq_position=1 loop_start=54700 loop_end=143797
+<region> sample=Cs4_hard_2.wav seq_position=2 loop_start=59850 loop_end=144808
 <group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
-<region> sample=D4_hard_1.wav seq_position=1 loop_start=74471 loop_end=147606
-<region> sample=D4_hard_2.wav seq_position=2 loop_start=52296 loop_end=125429
+<region> sample=D4_hard_1.wav seq_position=1 loop_start=54672 loop_end=148080
+<region> sample=D4_hard_2.wav seq_position=2 loop_start=23768 loop_end=121824
 <group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
-<region> sample=Ds4_hard_1.wav seq_position=1 loop_start=83309 loop_end=159418
-<region> sample=Ds4_hard_2.wav seq_position=2 loop_start=65568 loop_end=143096
+<region> sample=Ds4_hard_1.wav seq_position=1 loop_start=28886 loop_end=126116
+<region> sample=Ds4_hard_2.wav seq_position=2 loop_start=64941 loop_end=153382
 <group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
-<region> sample=E4_hard_1.wav seq_position=1 loop_start=52240 loop_end=125423
-<region> sample=E4_hard_2.wav seq_position=2 loop_start=52240 loop_end=125424
+<region> sample=E4_hard_1.wav seq_position=1 loop_start=28862 loop_end=113818
+<region> sample=E4_hard_2.wav seq_position=2 loop_start=18557 loop_end=124382
 <group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
-<region> sample=F4_hard_1.wav seq_position=1 loop_start=83296 loop_end=156542
-<region> sample=F4_hard_2.wav seq_position=2 loop_start=56670 loop_end=179536
+<region> sample=F4_hard_1.wav seq_position=1 loop_start=28857 loop_end=113841
+<region> sample=F4_hard_2.wav seq_position=2 loop_start=54618 loop_end=148062
 <group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
-<region> sample=Fs4_hard_1.wav seq_position=1 loop_start=74418 loop_end=158453
-<region> sample=Fs4_hard_2.wav seq_position=2 loop_start=61108 loop_end=134287
+<region> sample=Fs4_hard_1.wav seq_position=1 loop_start=64924 loop_end=156825
+<region> sample=Fs4_hard_2.wav seq_position=2 loop_start=59773 loop_end=144752
 <group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
-<region> sample=G4_hard_1.wav seq_position=1 loop_start=78851 loop_end=152084
-<region> sample=G4_hard_2.wav seq_position=2 loop_start=34486 loop_end=193890
+<region> sample=G4_hard_1.wav seq_position=1 loop_start=59768 loop_end=163824
+<region> sample=G4_hard_2.wav seq_position=2 loop_start=13398 loop_end=135003
 <group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
-<region> sample=Gs4_hard_1.wav seq_position=1 loop_start=83293 loop_end=191921
-<region> sample=Gs4_hard_2.wav seq_position=2 loop_start=52233 loop_end=125393
+<region> sample=Gs4_hard_1.wav seq_position=1 loop_start=59772 loop_end=190591
+<region> sample=Gs4_hard_2.wav seq_position=2 loop_start=64923 loop_end=153376
 <group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
-<region> sample=A4_hard_1.wav seq_position=1 loop_start=61104 loop_end=175961
-<region> sample=A4_hard_2.wav seq_position=2 loop_start=83286 loop_end=159456
+<region> sample=A4_hard_1.wav seq_position=1 loop_start=44310 loop_end=129299
+<region> sample=A4_hard_2.wav seq_position=2 loop_start=64918 loop_end=149908
 <group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
-<region> sample=As4_hard_1.wav seq_position=1 loop_start=65537 loop_end=138752
-<region> sample=As4_hard_2.wav seq_position=2 loop_start=56666 loop_end=129879
+<region> sample=As4_hard_1.wav seq_position=1 loop_start=64913 loop_end=153362
+<region> sample=As4_hard_2.wav seq_position=2 loop_start=34004 loop_end=130487
 <group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
-<region> sample=B4_hard_1.wav seq_position=1 loop_start=43358 loop_end=128452
-<region> sample=B4_hard_2.wav seq_position=2 loop_start=61105 loop_end=134323
+<region> sample=B4_hard_1.wav seq_position=1 loop_start=34006 loop_end=124814
+<region> sample=B4_hard_2.wav seq_position=2 loop_start=23702 loop_end=108705
 <group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
-<region> sample=C5_hard_1.wav seq_position=1 loop_start=83286 loop_end=156520
-<region> sample=C5_hard_2.wav seq_position=2 loop_start=83294 loop_end=191929
+<region> sample=C5_hard_1.wav seq_position=1 loop_start=64918 loop_end=160236
+<region> sample=C5_hard_2.wav seq_position=2 loop_start=49468 loop_end=139060
 <group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
-<region> sample=Cs5_hard_1.wav seq_position=1 loop_start=78854 loop_end=152036
-<region> sample=Cs5_hard_2.wav seq_position=2 loop_start=69981 loop_end=151126
+<region> sample=Cs5_hard_1.wav seq_position=1 loop_start=64923 loop_end=187661
+<region> sample=Cs5_hard_2.wav seq_position=2 loop_start=64923 loop_end=160226
 <group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
-<region> sample=D5_hard_1.wav seq_position=1 loop_start=65545 loop_end=147313
-<region> sample=D5_hard_2.wav seq_position=2 loop_start=78857 loop_end=165199
+<region> sample=D5_hard_1.wav seq_position=1 loop_start=64926 loop_end=149922
+<region> sample=D5_hard_2.wav seq_position=2 loop_start=49468 loop_end=157439
 <group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
-<region> sample=Ds5_hard_1.wav seq_position=1 loop_start=74408 loop_end=176594
-<region> sample=Ds5_hard_2.wav seq_position=2 loop_start=43358 loop_end=134415
+<region> sample=Ds5_hard_1.wav seq_position=1 loop_start=64912 loop_end=177305
+<region> sample=Ds5_hard_2.wav seq_position=2 loop_start=39156 loop_end=193997
 <group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
-<region> sample=E5_hard_1.wav seq_position=1 loop_start=83291 loop_end=162422
-<region> sample=E5_hard_2.wav seq_position=2 loop_start=43360 loop_end=170264
+<region> sample=E5_hard_1.wav seq_position=1 loop_start=64923 loop_end=153347
+<region> sample=E5_hard_2.wav seq_position=2 loop_start=44315 loop_end=174230
 <group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
-<region> sample=F5_hard_1.wav seq_position=1 loop_start=83290 loop_end=168337
-<region> sample=F5_hard_2.wav seq_position=2 loop_start=34486 loop_end=114294
+<region> sample=F5_hard_1.wav seq_position=1 loop_start=64922 loop_end=167079
+<region> sample=F5_hard_2.wav seq_position=2 loop_start=23701 loop_end=147889
 <group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
-<region> sample=Fs5_hard_1.wav seq_position=1 loop_start=34486 loop_end=107679
-<region> sample=Fs5_hard_2.wav seq_position=2 loop_start=74413 loop_end=147594
+<region> sample=Fs5_hard_1.wav seq_position=1 loop_start=18550 loop_end=103604
+<region> sample=Fs5_hard_2.wav seq_position=2 loop_start=8246 loop_end=116342
 <group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
-<region> sample=G5_hard_1.wav seq_position=1 loop_start=61106 loop_end=134283
-<region> sample=G5_hard_2.wav seq_position=2 loop_start=56671 loop_end=184468
+<region> sample=G5_hard_1.wav seq_position=1 loop_start=44313 loop_end=179139
+<region> sample=G5_hard_2.wav seq_position=2 loop_start=54619 loop_end=164865
 <group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
-<region> sample=Gs5_hard_1.wav seq_position=1 loop_start=74418 loop_end=180229
-<region> sample=Gs5_hard_2.wav seq_position=2 loop_start=69976 loop_end=147109
+<region> sample=Gs5_hard_1.wav seq_position=1 loop_start=64924 loop_end=191069
+<region> sample=Gs5_hard_2.wav seq_position=2 loop_start=8246 loop_end=139461
+<master>
+trigger=first lovel=112 hivel=127
+volume=-61 volume_oncc11=70 amp_random=6 amp_veltrack=100 amp_velcurve_1=0.0080 amp_velcurve_7=0.0105 amp_velcurve_13=0.0131 amp_velcurve_19=0.0158 amp_velcurve_25=0.0188 amp_velcurve_31=0.0220 amp_velcurve_37=0.0255 amp_velcurve_43=0.0294 amp_velcurve_49=0.0337 amp_velcurve_55=0.0384 amp_velcurve_60=0.0427 amp_velcurve_61=0.0449 amp_velcurve_67=0.0586 amp_velcurve_73=0.0738 amp_velcurve_79=0.0906 amp_velcurve_85=0.1092 amp_velcurve_90=0.1262 amp_velcurve_91=0.1313 amp_velcurve_97=0.1636 amp_velcurve_103=0.1994 amp_velcurve_109=0.2388 amp_velcurve_112=0.2600 amp_velcurve_115=0.2854 amp_velcurve_121=0.3401 amp_velcurve_127=0.4000
+<group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
+<region> sample=grit/Cs3_hard_1.wav seq_position=1 loop_start=50047 loop_end=153137
+<region> sample=grit/Cs3_hard_2.wav seq_position=2 loop_start=60313 loop_end=144954
+<group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
+<region> sample=grit/D3_hard_1.wav seq_position=1 loop_start=34398 loop_end=119091
+<region> sample=grit/D3_hard_2.wav seq_position=2 loop_start=44858 loop_end=144574
+<group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
+<region> sample=grit/Ds3_hard_1.wav seq_position=1 loop_start=49940 loop_end=148304
+<region> sample=grit/Ds3_hard_2.wav seq_position=2 loop_start=49941 loop_end=134702
+<group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
+<region> sample=grit/E3_hard_1.wav seq_position=1 loop_start=34476 loop_end=170937
+<region> sample=grit/E3_hard_2.wav seq_position=2 loop_start=34398 loop_end=125633
+<group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
+<region> sample=grit/F3_hard_1.wav seq_position=1 loop_start=34398 loop_end=145269
+<region> sample=grit/F3_hard_2.wav seq_position=2 loop_start=34423 loop_end=119281
+<group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
+<region> sample=grit/Fs3_hard_1.wav seq_position=1 loop_start=65227 loop_end=150094
+<region> sample=grit/Fs3_hard_2.wav seq_position=2 loop_start=60083 loop_end=190719
+<group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
+<region> sample=grit/G3_hard_1.wav seq_position=1 loop_start=34398 loop_end=207878
+<region> sample=grit/G3_hard_2.wav seq_position=2 loop_start=34398 loop_end=191224
+<group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
+<region> sample=grit/Gs3_hard_1.wav seq_position=1 loop_start=65149 loop_end=194486
+<region> sample=grit/Gs3_hard_2.wav seq_position=2 loop_start=49716 loop_end=134662
+<group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
+<region> sample=grit/A3_hard_1.wav seq_position=1 loop_start=65115 loop_end=180774
+<region> sample=grit/A3_hard_2.wav seq_position=2 loop_start=65118 loop_end=156924
+<group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
+<region> sample=grit/As3_hard_1.wav seq_position=1 loop_start=59939 loop_end=175350
+<region> sample=grit/As3_hard_2.wav seq_position=2 loop_start=44500 loop_end=129450
+<group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
+<region> sample=grit/B3_hard_1.wav seq_position=1 loop_start=34398 loop_end=143861
+<region> sample=grit/B3_hard_2.wav seq_position=2 loop_start=49610 loop_end=148363
+<group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
+<region> sample=grit/C4_hard_1.wav seq_position=1 loop_start=34398 loop_end=119346
+<region> sample=grit/C4_hard_2.wav seq_position=2 loop_start=34398 loop_end=119352
+<group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
+<region> sample=grit/Cs4_hard_1.wav seq_position=1 loop_start=54700 loop_end=143797
+<region> sample=grit/Cs4_hard_2.wav seq_position=2 loop_start=59850 loop_end=144808
+<group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
+<region> sample=grit/D4_hard_1.wav seq_position=1 loop_start=54672 loop_end=148080
+<region> sample=grit/D4_hard_2.wav seq_position=2 loop_start=34398 loop_end=132454
+<group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
+<region> sample=grit/Ds4_hard_1.wav seq_position=1 loop_start=34398 loop_end=131628
+<region> sample=grit/Ds4_hard_2.wav seq_position=2 loop_start=64941 loop_end=153382
+<group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
+<region> sample=grit/E4_hard_1.wav seq_position=1 loop_start=34398 loop_end=119354
+<region> sample=grit/E4_hard_2.wav seq_position=2 loop_start=34398 loop_end=140223
+<group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
+<region> sample=grit/F4_hard_1.wav seq_position=1 loop_start=34398 loop_end=119382
+<region> sample=grit/F4_hard_2.wav seq_position=2 loop_start=54618 loop_end=148062
+<group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
+<region> sample=grit/Fs4_hard_1.wav seq_position=1 loop_start=64924 loop_end=156825
+<region> sample=grit/Fs4_hard_2.wav seq_position=2 loop_start=59773 loop_end=144752
+<group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
+<region> sample=grit/G4_hard_1.wav seq_position=1 loop_start=59768 loop_end=163824
+<region> sample=grit/G4_hard_2.wav seq_position=2 loop_start=34398 loop_end=156003
+<group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
+<region> sample=grit/Gs4_hard_1.wav seq_position=1 loop_start=59772 loop_end=190591
+<region> sample=grit/Gs4_hard_2.wav seq_position=2 loop_start=64923 loop_end=153376
+<group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
+<region> sample=grit/A4_hard_1.wav seq_position=1 loop_start=44310 loop_end=129299
+<region> sample=grit/A4_hard_2.wav seq_position=2 loop_start=64918 loop_end=149908
+<group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
+<region> sample=grit/As4_hard_1.wav seq_position=1 loop_start=64913 loop_end=153362
+<region> sample=grit/As4_hard_2.wav seq_position=2 loop_start=34398 loop_end=130881
+<group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
+<region> sample=grit/B4_hard_1.wav seq_position=1 loop_start=34398 loop_end=125206
+<region> sample=grit/B4_hard_2.wav seq_position=2 loop_start=34398 loop_end=119401
+<group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
+<region> sample=grit/C5_hard_1.wav seq_position=1 loop_start=64918 loop_end=160236
+<region> sample=grit/C5_hard_2.wav seq_position=2 loop_start=49468 loop_end=139060
+<group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
+<region> sample=grit/Cs5_hard_1.wav seq_position=1 loop_start=64923 loop_end=187661
+<region> sample=grit/Cs5_hard_2.wav seq_position=2 loop_start=64923 loop_end=160226
+<group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
+<region> sample=grit/D5_hard_1.wav seq_position=1 loop_start=64926 loop_end=149922
+<region> sample=grit/D5_hard_2.wav seq_position=2 loop_start=49468 loop_end=157439
+<group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
+<region> sample=grit/Ds5_hard_1.wav seq_position=1 loop_start=64912 loop_end=177305
+<region> sample=grit/Ds5_hard_2.wav seq_position=2 loop_start=39156 loop_end=193997
+<group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
+<region> sample=grit/E5_hard_1.wav seq_position=1 loop_start=64923 loop_end=153347
+<region> sample=grit/E5_hard_2.wav seq_position=2 loop_start=44315 loop_end=174230
+<group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
+<region> sample=grit/F5_hard_1.wav seq_position=1 loop_start=64922 loop_end=167079
+<region> sample=grit/F5_hard_2.wav seq_position=2 loop_start=34398 loop_end=158586
+<group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
+<region> sample=grit/Fs5_hard_1.wav seq_position=1 loop_start=34398 loop_end=119452
+<region> sample=grit/Fs5_hard_2.wav seq_position=2 loop_start=34398 loop_end=142494
+<group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
+<region> sample=grit/G5_hard_1.wav seq_position=1 loop_start=44313 loop_end=179139
+<region> sample=grit/G5_hard_2.wav seq_position=2 loop_start=54619 loop_end=164865
+<group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
+<region> sample=grit/Gs5_hard_1.wav seq_position=1 loop_start=64924 loop_end=191069
+<region> sample=grit/Gs5_hard_2.wav seq_position=2 loop_start=34398 loop_end=165613
 <master>
 trigger=legato ampeg_attack=0.030 lovel=0 hivel=59
 volume=-30 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=0.00 eq2_vel2gain=3.18
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
-<region> sample=Cs3_soft_1.wav seq_position=1 loop_start=44059 loop_end=116923 offset=5733
-<region> sample=Cs3_soft_2.wav seq_position=2 loop_start=48475 loop_end=121343 offset=5733
+<region> sample=Cs3_soft_1.wav seq_position=1 loop_start=33692 loop_end=118965 offset=5733
+<region> sample=Cs3_soft_2.wav seq_position=2 loop_start=64660 loop_end=170301 offset=5733
 <group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
-<region> sample=D3_soft_1.wav seq_position=1 loop_start=57243 loop_end=154852 offset=5733
-<region> sample=D3_soft_2.wav seq_position=2 loop_start=48409 loop_end=121391 offset=5733
+<region> sample=D3_soft_1.wav seq_position=1 loop_start=49118 loop_end=134414 offset=5733
+<region> sample=D3_soft_2.wav seq_position=2 loop_start=49117 loop_end=143422 offset=5733
 <group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
-<region> sample=Ds3_soft_1.wav seq_position=1 loop_start=74862 loop_end=162175 offset=5733
-<region> sample=Ds3_soft_2.wav seq_position=2 loop_start=43928 loop_end=116782 offset=5733
+<region> sample=Ds3_soft_1.wav seq_position=1 loop_start=64562 loop_end=163498 offset=5733
+<region> sample=Ds3_soft_2.wav seq_position=2 loop_start=49068 loop_end=134396 offset=5733
 <group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
-<region> sample=E3_soft_1.wav seq_position=1 loop_start=74813 loop_end=147859 offset=5733
-<region> sample=E3_soft_2.wav seq_position=2 loop_start=83655 loop_end=168476 offset=5733
+<region> sample=E3_soft_1.wav seq_position=1 loop_start=59349 loop_end=148448 offset=5733
+<region> sample=E3_soft_2.wav seq_position=2 loop_start=54182 loop_end=173253 offset=5733
 <group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
-<region> sample=F3_soft_1.wav seq_position=1 loop_start=48234 loop_end=132336 offset=5733
-<region> sample=F3_soft_2.wav seq_position=2 loop_start=57079 loop_end=135121 offset=5733
+<region> sample=F3_soft_1.wav seq_position=1 loop_start=54138 loop_end=164761 offset=5733
+<region> sample=F3_soft_2.wav seq_position=2 loop_start=64475 loop_end=170299 offset=5733
 <group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
-<region> sample=Fs3_soft_1.wav seq_position=1 loop_start=74728 loop_end=147674 offset=5733
-<region> sample=Fs3_soft_2.wav seq_position=2 loop_start=83575 loop_end=188941 offset=5733
+<region> sample=Fs3_soft_1.wav seq_position=1 loop_start=48927 loop_end=143564 offset=5733
+<region> sample=Fs3_soft_2.wav seq_position=2 loop_start=28247 loop_end=187486 offset=5733
 <group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
-<region> sample=G3_soft_1.wav seq_position=1 loop_start=79115 loop_end=155392 offset=5733
-<region> sample=G3_soft_2.wav seq_position=2 loop_start=79111 loop_end=152237 offset=5733
+<region> sample=G3_soft_1.wav seq_position=1 loop_start=64401 loop_end=156655 offset=5733
+<region> sample=G3_soft_2.wav seq_position=2 loop_start=43712 loop_end=133935 offset=5733
 <group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
-<region> sample=Gs3_soft_1.wav seq_position=1 loop_start=48087 loop_end=132397 offset=5733
-<region> sample=Gs3_soft_2.wav seq_position=2 loop_start=56940 loop_end=164613 offset=5733
+<region> sample=Gs3_soft_1.wav seq_position=1 loop_start=38500 loop_end=188645 offset=5733
+<region> sample=Gs3_soft_2.wav seq_position=2 loop_start=59188 loop_end=152208 offset=5733
 <group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
-<region> sample=A3_soft_1.wav seq_position=1 loop_start=70182 loop_end=151164 offset=5733
-<region> sample=A3_soft_2.wav seq_position=2 loop_start=83466 loop_end=162441 offset=5733
+<region> sample=A3_soft_1.wav seq_position=1 loop_start=28110 loop_end=113500 offset=5733
+<region> sample=A3_soft_2.wav seq_position=2 loop_start=59153 loop_end=167595 offset=5733
 <group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
-<region> sample=As3_soft_1.wav seq_position=1 loop_start=74576 loop_end=187530 offset=5733
-<region> sample=As3_soft_2.wav seq_position=2 loop_start=61289 loop_end=134320 offset=5733
+<region> sample=As3_soft_1.wav seq_position=1 loop_start=59120 loop_end=190615 offset=5733
+<region> sample=As3_soft_2.wav seq_position=2 loop_start=59121 loop_end=144451 offset=5733
 <group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
-<region> sample=B3_soft_1.wav seq_position=1 loop_start=74546 loop_end=151334 offset=5733
-<region> sample=B3_soft_2.wav seq_position=2 loop_start=61254 loop_end=143579 offset=5733
+<region> sample=B3_soft_1.wav seq_position=1 loop_start=64267 loop_end=173735 offset=5733
+<region> sample=B3_soft_2.wav seq_position=2 loop_start=59091 loop_end=144452 offset=5733
 <group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
-<region> sample=C4_soft_1.wav seq_position=1 loop_start=34631 loop_end=114361 offset=5733
-<region> sample=C4_soft_2.wav seq_position=2 loop_start=83375 loop_end=171193 offset=5733
+<region> sample=C4_soft_1.wav seq_position=1 loop_start=27997 loop_end=119525 offset=5733
+<region> sample=C4_soft_2.wav seq_position=2 loop_start=64236 loop_end=170259 offset=5733
 <group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
-<region> sample=Cs4_soft_1.wav seq_position=1 loop_start=82662 loop_end=163479 offset=5733
-<region> sample=Cs4_soft_2.wav seq_position=2 loop_start=70052 loop_end=147208 offset=5733
+<region> sample=Cs4_soft_1.wav seq_position=1 loop_start=58407 loop_end=165473 offset=5733
+<region> sample=Cs4_soft_2.wav seq_position=2 loop_start=38319 loop_end=145383 offset=5733
 <group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
-<region> sample=D4_soft_1.wav seq_position=1 loop_start=74457 loop_end=190983 offset=5733
-<region> sample=D4_soft_2.wav seq_position=2 loop_start=52291 loop_end=151859 offset=5733
+<region> sample=D4_soft_1.wav seq_position=1 loop_start=64184 loop_end=180714 offset=5733
+<region> sample=D4_soft_2.wav seq_position=2 loop_start=43470 loop_end=133875 offset=5733
 <group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
-<region> sample=Ds4_soft_1.wav seq_position=1 loop_start=43391 loop_end=134389 offset=5733
-<region> sample=Ds4_soft_2.wav seq_position=2 loop_start=47825 loop_end=120963 offset=5733
+<region> sample=Ds4_soft_1.wav seq_position=1 loop_start=33080 loop_end=118548 offset=5733
+<region> sample=Ds4_soft_2.wav seq_position=2 loop_start=64159 loop_end=153031 offset=5733
 <group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
-<region> sample=E4_soft_1.wav seq_position=1 loop_start=34492 loop_end=107669 offset=5733
-<region> sample=E4_soft_2.wav seq_position=2 loop_start=78847 loop_end=152027 offset=5733
+<region> sample=E4_soft_1.wav seq_position=1 loop_start=33056 loop_end=124294 offset=5733
+<region> sample=E4_soft_2.wav seq_position=2 loop_start=53780 loop_end=160406 offset=5733
 <group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
-<region> sample=F4_soft_1.wav seq_position=1 loop_start=61099 loop_end=157449 offset=5733
-<region> sample=F4_soft_2.wav seq_position=2 loop_start=34486 loop_end=107594 offset=5733
+<region> sample=F4_soft_1.wav seq_position=1 loop_start=64137 loop_end=159981 offset=5733
+<region> sample=F4_soft_2.wav seq_position=2 loop_start=27866 loop_end=113349 offset=5733
 <group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
-<region> sample=Fs4_soft_1.wav seq_position=1 loop_start=78847 loop_end=155373 offset=5733
-<region> sample=Fs4_soft_2.wav seq_position=2 loop_start=47792 loop_end=120971 offset=5733
+<region> sample=Fs4_soft_1.wav seq_position=1 loop_start=58961 loop_end=152177 offset=5733
+<region> sample=Fs4_soft_2.wav seq_position=2 loop_start=48593 loop_end=134048 offset=5733
 <group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
-<region> sample=G4_soft_1.wav seq_position=1 loop_start=52234 loop_end=167805 offset=5733
-<region> sample=G4_soft_2.wav seq_position=2 loop_start=83282 loop_end=174190 offset=5733
+<region> sample=G4_soft_1.wav seq_position=1 loop_start=38240 loop_end=156172 offset=5733
+<region> sample=G4_soft_2.wav seq_position=2 loop_start=64143 loop_end=184192 offset=5733
 <group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
-<region> sample=Gs4_soft_1.wav seq_position=1 loop_start=52225 loop_end=130688 offset=5733
-<region> sample=Gs4_soft_2.wav seq_position=2 loop_start=74407 loop_end=147571 offset=5733
+<region> sample=Gs4_soft_1.wav seq_position=1 loop_start=38227 loop_end=129112 offset=5733
+<region> sample=Gs4_soft_2.wav seq_position=2 loop_start=58958 loop_end=156014 offset=5733
 <group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
-<region> sample=A4_soft_1.wav seq_position=1 loop_start=69962 loop_end=186621 offset=5733
-<region> sample=A4_soft_2.wav seq_position=2 loop_start=83269 loop_end=156432 offset=5733
+<region> sample=A4_soft_1.wav seq_position=1 loop_start=64127 loop_end=187504 offset=5733
+<region> sample=A4_soft_2.wav seq_position=2 loop_start=53768 loop_end=160405 offset=5733
 <group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
-<region> sample=As4_soft_1.wav seq_position=1 loop_start=38921 loop_end=112146 offset=5733
-<region> sample=As4_soft_2.wav seq_position=2 loop_start=61094 loop_end=134218 offset=5733
+<region> sample=As4_soft_1.wav seq_position=1 loop_start=7144 loop_end=92664 offset=5733
+<region> sample=As4_soft_2.wav seq_position=2 loop_start=27865 loop_end=138071 offset=5733
 <group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
-<region> sample=B4_soft_1.wav seq_position=1 loop_start=61093 loop_end=157331 offset=5733
-<region> sample=B4_soft_2.wav seq_position=2 loop_start=74401 loop_end=187447 offset=5733
+<region> sample=B4_soft_1.wav seq_position=1 loop_start=43406 loop_end=158930 offset=5733
+<region> sample=B4_soft_2.wav seq_position=2 loop_start=17505 loop_end=102958 offset=5733
 <group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
-<region> sample=C5_soft_1.wav seq_position=1 loop_start=78835 loop_end=151986 offset=5733
-<region> sample=C5_soft_2.wav seq_position=2 loop_start=38921 loop_end=112075 offset=5733
+<region> sample=C5_soft_1.wav seq_position=1 loop_start=7144 loop_end=115858 offset=5733
+<region> sample=C5_soft_2.wav seq_position=2 loop_start=53772 loop_end=164598 offset=5733
 <group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
-<region> sample=Cs5_soft_1.wav seq_position=1 loop_start=74401 loop_end=180202 offset=5733
-<region> sample=Cs5_soft_2.wav seq_position=2 loop_start=65529 loop_end=181577 offset=5733
+<region> sample=Cs5_soft_1.wav seq_position=1 loop_start=33047 loop_end=130092 offset=5733
+<region> sample=Cs5_soft_2.wav seq_position=2 loop_start=64129 loop_end=184074 offset=5733
 <group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
-<region> sample=D5_soft_1.wav seq_position=1 loop_start=61097 loop_end=134299 offset=5733
-<region> sample=D5_soft_2.wav seq_position=2 loop_start=47794 loop_end=121001 offset=5733
+<region> sample=D5_soft_1.wav seq_position=1 loop_start=43410 loop_end=138908 offset=5733
+<region> sample=D5_soft_2.wav seq_position=2 loop_start=38235 loop_end=123760 offset=5733
 <group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
-<region> sample=Ds5_soft_1.wav seq_position=1 loop_start=69964 loop_end=147069 offset=5733
-<region> sample=Ds5_soft_2.wav seq_position=2 loop_start=83272 loop_end=185965 offset=5733
+<region> sample=Ds5_soft_1.wav seq_position=1 loop_start=58949 loop_end=163622 offset=5733
+<region> sample=Ds5_soft_2.wav seq_position=2 loop_start=64133 loop_end=173775 offset=5733
 <group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
-<region> sample=E5_soft_1.wav seq_position=1 loop_start=78837 loop_end=168477 offset=5733
-<region> sample=E5_soft_2.wav seq_position=2 loop_start=38922 loop_end=124754 offset=5733
+<region> sample=E5_soft_1.wav seq_position=1 loop_start=64133 loop_end=177206 offset=5733
+<region> sample=E5_soft_2.wav seq_position=2 loop_start=27872 loop_end=113362 offset=5733
 <group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
-<region> sample=F5_soft_1.wav seq_position=1 loop_start=56661 loop_end=194293 offset=5733
-<region> sample=F5_soft_2.wav seq_position=2 loop_start=69965 loop_end=166864 offset=5733
+<region> sample=F5_soft_1.wav seq_position=1 loop_start=58952 loop_end=194311 offset=5733
+<region> sample=F5_soft_2.wav seq_position=2 loop_start=38228 loop_end=123695 offset=5733
 <group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
-<region> sample=Fs5_soft_1.wav seq_position=1 loop_start=78833 loop_end=178284 offset=5733
-<region> sample=Fs5_soft_2.wav seq_position=2 loop_start=83275 loop_end=156453 offset=5733
+<region> sample=Fs5_soft_1.wav seq_position=1 loop_start=43406 loop_end=158933 offset=5733
+<region> sample=Fs5_soft_2.wav seq_position=2 loop_start=27868 loop_end=175172 offset=5733
 <group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
-<region> sample=G5_soft_1.wav seq_position=1 loop_start=52228 loop_end=141272 offset=5733
-<region> sample=G5_soft_2.wav seq_position=2 loop_start=61089 loop_end=189708 offset=5733
+<region> sample=G5_soft_1.wav seq_position=1 loop_start=53774 loop_end=143493 offset=5733
+<region> sample=G5_soft_2.wav seq_position=2 loop_start=64120 loop_end=149547 offset=5733
 <group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
-<region> sample=Gs5_soft_1.wav seq_position=1 loop_start=83265 loop_end=171177 offset=5733
-<region> sample=Gs5_soft_2.wav seq_position=2 loop_start=47793 loop_end=171618 offset=5733
+<region> sample=Gs5_soft_1.wav seq_position=1 loop_start=53765 loop_end=151920 offset=5733
+<region> sample=Gs5_soft_2.wav seq_position=2 loop_start=38232 loop_end=188548 offset=5733
+<master>
+trigger=legato ampeg_attack=0.030 lovel=0 hivel=59
+volume=-63 volume_oncc11=70 amp_random=6 amp_veltrack=100 amp_velcurve_1=0.0080 amp_velcurve_7=0.0105 amp_velcurve_13=0.0131 amp_velcurve_19=0.0158 amp_velcurve_25=0.0188 amp_velcurve_31=0.0220 amp_velcurve_37=0.0255 amp_velcurve_43=0.0294 amp_velcurve_49=0.0337 amp_velcurve_55=0.0384 amp_velcurve_60=0.0427 amp_velcurve_61=0.0449 amp_velcurve_67=0.0586 amp_velcurve_73=0.0738 amp_velcurve_79=0.0906 amp_velcurve_85=0.1092 amp_velcurve_90=0.1262 amp_velcurve_91=0.1313 amp_velcurve_97=0.1636 amp_velcurve_103=0.1994 amp_velcurve_109=0.2388 amp_velcurve_112=0.2600 amp_velcurve_115=0.2854 amp_velcurve_121=0.3401 amp_velcurve_127=0.4000 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=0.00 eq2_vel2gain=3.18
+<group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
+<region> sample=grit/Cs3_soft_1.wav seq_position=1 loop_start=34398 loop_end=119671 offset=5733
+<region> sample=grit/Cs3_soft_2.wav seq_position=2 loop_start=64660 loop_end=170301 offset=5733
+<group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
+<region> sample=grit/D3_soft_1.wav seq_position=1 loop_start=49118 loop_end=134414 offset=5733
+<region> sample=grit/D3_soft_2.wav seq_position=2 loop_start=49117 loop_end=143422 offset=5733
+<group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
+<region> sample=grit/Ds3_soft_1.wav seq_position=1 loop_start=64562 loop_end=163498 offset=5733
+<region> sample=grit/Ds3_soft_2.wav seq_position=2 loop_start=49068 loop_end=134396 offset=5733
+<group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
+<region> sample=grit/E3_soft_1.wav seq_position=1 loop_start=59349 loop_end=148448 offset=5733
+<region> sample=grit/E3_soft_2.wav seq_position=2 loop_start=54182 loop_end=173253 offset=5733
+<group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
+<region> sample=grit/F3_soft_1.wav seq_position=1 loop_start=54138 loop_end=164761 offset=5733
+<region> sample=grit/F3_soft_2.wav seq_position=2 loop_start=64475 loop_end=170299 offset=5733
+<group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
+<region> sample=grit/Fs3_soft_1.wav seq_position=1 loop_start=48927 loop_end=143564 offset=5733
+<region> sample=grit/Fs3_soft_2.wav seq_position=2 loop_start=34398 loop_end=193637 offset=5733
+<group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
+<region> sample=grit/G3_soft_1.wav seq_position=1 loop_start=64401 loop_end=156655 offset=5733
+<region> sample=grit/G3_soft_2.wav seq_position=2 loop_start=43712 loop_end=133935 offset=5733
+<group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
+<region> sample=grit/Gs3_soft_1.wav seq_position=1 loop_start=38500 loop_end=188645 offset=5733
+<region> sample=grit/Gs3_soft_2.wav seq_position=2 loop_start=59188 loop_end=152208 offset=5733
+<group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
+<region> sample=grit/A3_soft_1.wav seq_position=1 loop_start=34398 loop_end=119788 offset=5733
+<region> sample=grit/A3_soft_2.wav seq_position=2 loop_start=59153 loop_end=167595 offset=5733
+<group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
+<region> sample=grit/As3_soft_1.wav seq_position=1 loop_start=59120 loop_end=190615 offset=5733
+<region> sample=grit/As3_soft_2.wav seq_position=2 loop_start=59121 loop_end=144451 offset=5733
+<group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
+<region> sample=grit/B3_soft_1.wav seq_position=1 loop_start=64267 loop_end=173735 offset=5733
+<region> sample=grit/B3_soft_2.wav seq_position=2 loop_start=59091 loop_end=144452 offset=5733
+<group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
+<region> sample=grit/C4_soft_1.wav seq_position=1 loop_start=34398 loop_end=125926 offset=5733
+<region> sample=grit/C4_soft_2.wav seq_position=2 loop_start=64236 loop_end=170259 offset=5733
+<group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
+<region> sample=grit/Cs4_soft_1.wav seq_position=1 loop_start=58407 loop_end=165473 offset=5733
+<region> sample=grit/Cs4_soft_2.wav seq_position=2 loop_start=38319 loop_end=145383 offset=5733
+<group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
+<region> sample=grit/D4_soft_1.wav seq_position=1 loop_start=64184 loop_end=180714 offset=5733
+<region> sample=grit/D4_soft_2.wav seq_position=2 loop_start=43470 loop_end=133875 offset=5733
+<group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
+<region> sample=grit/Ds4_soft_1.wav seq_position=1 loop_start=34398 loop_end=119866 offset=5733
+<region> sample=grit/Ds4_soft_2.wav seq_position=2 loop_start=64159 loop_end=153031 offset=5733
+<group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
+<region> sample=grit/E4_soft_1.wav seq_position=1 loop_start=34398 loop_end=125636 offset=5733
+<region> sample=grit/E4_soft_2.wav seq_position=2 loop_start=53780 loop_end=160406 offset=5733
+<group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
+<region> sample=grit/F4_soft_1.wav seq_position=1 loop_start=64137 loop_end=159981 offset=5733
+<region> sample=grit/F4_soft_2.wav seq_position=2 loop_start=34398 loop_end=119881 offset=5733
+<group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
+<region> sample=grit/Fs4_soft_1.wav seq_position=1 loop_start=58961 loop_end=152177 offset=5733
+<region> sample=grit/Fs4_soft_2.wav seq_position=2 loop_start=48593 loop_end=134048 offset=5733
+<group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
+<region> sample=grit/G4_soft_1.wav seq_position=1 loop_start=38240 loop_end=156172 offset=5733
+<region> sample=grit/G4_soft_2.wav seq_position=2 loop_start=64143 loop_end=184192 offset=5733
+<group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
+<region> sample=grit/Gs4_soft_1.wav seq_position=1 loop_start=38227 loop_end=129112 offset=5733
+<region> sample=grit/Gs4_soft_2.wav seq_position=2 loop_start=58958 loop_end=156014 offset=5733
+<group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
+<region> sample=grit/A4_soft_1.wav seq_position=1 loop_start=64127 loop_end=187504 offset=5733
+<region> sample=grit/A4_soft_2.wav seq_position=2 loop_start=53768 loop_end=160405 offset=5733
+<group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
+<region> sample=grit/As4_soft_1.wav seq_position=1 loop_start=34398 loop_end=119918 offset=5733
+<region> sample=grit/As4_soft_2.wav seq_position=2 loop_start=34398 loop_end=144604 offset=5733
+<group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
+<region> sample=grit/B4_soft_1.wav seq_position=1 loop_start=43406 loop_end=158930 offset=5733
+<region> sample=grit/B4_soft_2.wav seq_position=2 loop_start=34398 loop_end=119851 offset=5733
+<group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
+<region> sample=grit/C5_soft_1.wav seq_position=1 loop_start=34398 loop_end=143112 offset=5733
+<region> sample=grit/C5_soft_2.wav seq_position=2 loop_start=53772 loop_end=164598 offset=5733
+<group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
+<region> sample=grit/Cs5_soft_1.wav seq_position=1 loop_start=34398 loop_end=131443 offset=5733
+<region> sample=grit/Cs5_soft_2.wav seq_position=2 loop_start=64129 loop_end=184074 offset=5733
+<group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
+<region> sample=grit/D5_soft_1.wav seq_position=1 loop_start=43410 loop_end=138908 offset=5733
+<region> sample=grit/D5_soft_2.wav seq_position=2 loop_start=38235 loop_end=123760 offset=5733
+<group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
+<region> sample=grit/Ds5_soft_1.wav seq_position=1 loop_start=58949 loop_end=163622 offset=5733
+<region> sample=grit/Ds5_soft_2.wav seq_position=2 loop_start=64133 loop_end=173775 offset=5733
+<group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
+<region> sample=grit/E5_soft_1.wav seq_position=1 loop_start=64133 loop_end=177206 offset=5733
+<region> sample=grit/E5_soft_2.wav seq_position=2 loop_start=34398 loop_end=119888 offset=5733
+<group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
+<region> sample=grit/F5_soft_1.wav seq_position=1 loop_start=58952 loop_end=194311 offset=5733
+<region> sample=grit/F5_soft_2.wav seq_position=2 loop_start=38228 loop_end=123695 offset=5733
+<group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
+<region> sample=grit/Fs5_soft_1.wav seq_position=1 loop_start=43406 loop_end=158933 offset=5733
+<region> sample=grit/Fs5_soft_2.wav seq_position=2 loop_start=34398 loop_end=181702 offset=5733
+<group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
+<region> sample=grit/G5_soft_1.wav seq_position=1 loop_start=53774 loop_end=143493 offset=5733
+<region> sample=grit/G5_soft_2.wav seq_position=2 loop_start=64120 loop_end=149547 offset=5733
+<group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
+<region> sample=grit/Gs5_soft_1.wav seq_position=1 loop_start=53765 loop_end=151920 offset=5733
+<region> sample=grit/Gs5_soft_2.wav seq_position=2 loop_start=38232 loop_end=188548 offset=5733
 <master>
 trigger=legato ampeg_attack=0.030 lovel=60 hivel=127
-eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-15.00 eq2_vel2gain=19.05
+volume=-28 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
 <group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
-<region> sample=Cs3_plain_1.wav seq_position=1 loop_start=39644 loop_end=137642 offset=5733
-<region> sample=Cs3_plain_2.wav seq_position=2 loop_start=66135 loop_end=139002 offset=5733
+<region> sample=Cs3_plain_1.wav seq_position=1 loop_start=54333 loop_end=139605 offset=5733
+<region> sample=Cs3_plain_2.wav seq_position=2 loop_start=64656 loop_end=149932 offset=5733
 <group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
-<region> sample=D3_plain_1.wav seq_position=1 loop_start=39575 loop_end=112554 offset=5733
-<region> sample=D3_plain_2.wav seq_position=2 loop_start=83746 loop_end=156728 offset=5733
+<region> sample=D3_plain_1.wav seq_position=1 loop_start=28466 loop_end=113759 offset=5733
+<region> sample=D3_plain_2.wav seq_position=2 loop_start=54281 loop_end=152195 offset=5733
 <group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
-<region> sample=Ds3_plain_1.wav seq_position=1 loop_start=48347 loop_end=188668 offset=5733
-<region> sample=Ds3_plain_2.wav seq_position=2 loop_start=57185 loop_end=135142 offset=5733
+<region> sample=Ds3_plain_1.wav seq_position=1 loop_start=54230 loop_end=147777 offset=5733
+<region> sample=Ds3_plain_2.wav seq_position=2 loop_start=49066 loop_end=134394 offset=5733
 <group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
-<region> sample=E3_plain_1.wav seq_position=1 loop_start=74812 loop_end=151338 offset=5733
-<region> sample=E3_plain_2.wav seq_position=2 loop_start=39447 loop_end=118643 offset=5733
+<region> sample=E3_plain_1.wav seq_position=1 loop_start=64514 loop_end=149869 offset=5733
+<region> sample=E3_plain_2.wav seq_position=2 loop_start=23183 loop_end=128065 offset=5733
 <group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
-<region> sample=F3_plain_1.wav seq_position=1 loop_start=70345 loop_end=143334 offset=5733
-<region> sample=F3_plain_2.wav seq_position=2 loop_start=34967 loop_end=114523 offset=5733
+<region> sample=F3_plain_1.wav seq_position=1 loop_start=28296 loop_end=113657 offset=5733
+<region> sample=F3_plain_2.wav seq_position=2 loop_start=23128 loop_end=115058 offset=5733
 <group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
-<region> sample=Fs3_plain_1.wav seq_position=1 loop_start=74729 loop_end=172946 offset=5733
-<region> sample=Fs3_plain_2.wav seq_position=2 loop_start=57030 loop_end=139989 offset=5733
+<region> sample=Fs3_plain_1.wav seq_position=1 loop_start=54098 loop_end=143732 offset=5733
+<region> sample=Fs3_plain_2.wav seq_position=2 loop_start=59266 loop_end=190617 offset=5733
 <group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
-<region> sample=G3_plain_1.wav seq_position=1 loop_start=78774 loop_end=151225 offset=5733
-<region> sample=G3_plain_2.wav seq_position=2 loop_start=39196 loop_end=190847 offset=5733
+<region> sample=G3_plain_1.wav seq_position=1 loop_start=33201 loop_end=192732 offset=5733
+<region> sample=G3_plain_2.wav seq_position=2 loop_start=32942 loop_end=190668 offset=5733
 <group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
-<region> sample=Gs3_plain_1.wav seq_position=1 loop_start=83499 loop_end=156555 offset=5733
-<region> sample=Gs3_plain_2.wav seq_position=2 loop_start=56938 loop_end=134877 offset=5733
+<region> sample=Gs3_plain_1.wav seq_position=1 loop_start=64360 loop_end=194547 offset=5733
+<region> sample=Gs3_plain_2.wav seq_position=2 loop_start=48842 loop_end=134213 offset=5733
 <group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
-<region> sample=A3_plain_1.wav seq_position=1 loop_start=83466 loop_end=162445 offset=5733
-<region> sample=A3_plain_2.wav seq_position=2 loop_start=83468 loop_end=156631 offset=5733
+<region> sample=A3_plain_1.wav seq_position=1 loop_start=59152 loop_end=167594 offset=5733
+<region> sample=A3_plain_2.wav seq_position=2 loop_start=53981 loop_end=147791 offset=5733
 <group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
-<region> sample=As3_plain_1.wav seq_position=1 loop_start=56859 loop_end=169621 offset=5733
-<region> sample=As3_plain_2.wav seq_position=2 loop_start=61290 loop_end=134322 offset=5733
+<region> sample=As3_plain_1.wav seq_position=1 loop_start=59121 loop_end=190615 offset=5733
+<region> sample=As3_plain_2.wav seq_position=2 loop_start=64298 loop_end=160035 offset=5733
 <group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
-<region> sample=B3_plain_1.wav seq_position=1 loop_start=83403 loop_end=156438 offset=5733
-<region> sample=B3_plain_2.wav seq_position=2 loop_start=52392 loop_end=141322 offset=5733
+<region> sample=B3_plain_1.wav seq_position=1 loop_start=28032 loop_end=138209 offset=5733
+<region> sample=B3_plain_2.wav seq_position=2 loop_start=33208 loop_end=176426 offset=5733
 <group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
-<region> sample=C4_plain_1.wav seq_position=1 loop_start=47924 loop_end=121074 offset=5733
-<region> sample=C4_plain_2.wav seq_position=2 loop_start=34631 loop_end=154141 offset=5733
+<region> sample=C4_plain_1.wav seq_position=1 loop_start=27996 loop_end=113450 offset=5733
+<region> sample=C4_plain_2.wav seq_position=2 loop_start=33174 loop_end=135996 offset=5733
 <group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
-<region> sample=Cs4_plain_1.wav seq_position=1 loop_start=83350 loop_end=171174 offset=5733
-<region> sample=Cs4_plain_2.wav seq_position=2 loop_start=83351 loop_end=156534 offset=5733
+<region> sample=Cs4_plain_1.wav seq_position=1 loop_start=59032 loop_end=144470 offset=5733
+<region> sample=Cs4_plain_2.wav seq_position=2 loop_start=59033 loop_end=144469 offset=5733
 <group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
-<region> sample=D4_plain_1.wav seq_position=1 loop_start=74457 loop_end=147592 offset=5733
-<region> sample=D4_plain_2.wav seq_position=2 loop_start=52290 loop_end=130677 offset=5733
+<region> sample=D4_plain_1.wav seq_position=1 loop_start=53826 loop_end=147685 offset=5733
+<region> sample=D4_plain_2.wav seq_position=2 loop_start=22751 loop_end=134474 offset=5733
 <group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
-<region> sample=Ds4_plain_1.wav seq_position=1 loop_start=83291 loop_end=159400 offset=5733
-<region> sample=Ds4_plain_2.wav seq_position=2 loop_start=65557 loop_end=142943 offset=5733
+<region> sample=Ds4_plain_1.wav seq_position=1 loop_start=27897 loop_end=125695 offset=5733
+<region> sample=Ds4_plain_2.wav seq_position=2 loop_start=64152 loop_end=153018 offset=5733
 <group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
-<region> sample=E4_plain_1.wav seq_position=1 loop_start=52234 loop_end=125417 offset=5733
-<region> sample=E4_plain_2.wav seq_position=2 loop_start=34492 loop_end=107673 offset=5733
+<region> sample=E4_plain_1.wav seq_position=1 loop_start=22693 loop_end=121292 offset=5733
+<region> sample=E4_plain_2.wav seq_position=2 loop_start=17512 loop_end=123872 offset=5733
 <group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
-<region> sample=F4_plain_1.wav seq_position=1 loop_start=83278 loop_end=156524 offset=5733
-<region> sample=F4_plain_2.wav seq_position=2 loop_start=43356 loop_end=122530 offset=5733
+<region> sample=F4_plain_1.wav seq_position=1 loop_start=27869 loop_end=113358 offset=5733
+<region> sample=F4_plain_2.wav seq_position=2 loop_start=53772 loop_end=177270 offset=5733
 <group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
-<region> sample=Fs4_plain_1.wav seq_position=1 loop_start=78839 loop_end=158584 offset=5733
-<region> sample=Fs4_plain_2.wav seq_position=2 loop_start=61099 loop_end=134278 offset=5733
+<region> sample=Fs4_plain_1.wav seq_position=1 loop_start=64135 loop_end=159968 offset=5733
+<region> sample=Fs4_plain_2.wav seq_position=2 loop_start=64137 loop_end=153049 offset=5733
 <group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
-<region> sample=G4_plain_1.wav seq_position=1 loop_start=78835 loop_end=151955 offset=5733
-<region> sample=G4_plain_2.wav seq_position=2 loop_start=34486 loop_end=193890 offset=5733
+<region> sample=G4_plain_1.wav seq_position=1 loop_start=58950 loop_end=163568 offset=5733
+<region> sample=G4_plain_2.wav seq_position=2 loop_start=12324 loop_end=156655 offset=5733
 <group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
-<region> sample=Gs4_plain_1.wav seq_position=1 loop_start=83275 loop_end=191903 offset=5733
-<region> sample=Gs4_plain_2.wav seq_position=2 loop_start=52227 loop_end=125387 offset=5733
+<region> sample=Gs4_plain_1.wav seq_position=1 loop_start=64136 loop_end=194427 offset=5733
+<region> sample=Gs4_plain_2.wav seq_position=2 loop_start=64135 loop_end=156517 offset=5733
 <group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
-<region> sample=A4_plain_1.wav seq_position=1 loop_start=61095 loop_end=175852 offset=5733
-<region> sample=A4_plain_2.wav seq_position=2 loop_start=69964 loop_end=154954 offset=5733
+<region> sample=A4_plain_1.wav seq_position=1 loop_start=58949 loop_end=175109 offset=5733
+<region> sample=A4_plain_2.wav seq_position=2 loop_start=64129 loop_end=156536 offset=5733
 <group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
-<region> sample=As4_plain_1.wav seq_position=1 loop_start=65526 loop_end=142999 offset=5733
-<region> sample=As4_plain_2.wav seq_position=2 loop_start=52224 loop_end=125347 offset=5733
+<region> sample=As4_plain_1.wav seq_position=1 loop_start=64124 loop_end=156450 offset=5733
+<region> sample=As4_plain_2.wav seq_position=2 loop_start=33045 loop_end=130095 offset=5733
 <group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
-<region> sample=B4_plain_1.wav seq_position=1 loop_start=43355 loop_end=128449 offset=5733
-<region> sample=B4_plain_2.wav seq_position=2 loop_start=61096 loop_end=134314 offset=5733
+<region> sample=B4_plain_1.wav seq_position=1 loop_start=33046 loop_end=118497 offset=5733
+<region> sample=B4_plain_2.wav seq_position=2 loop_start=17505 loop_end=102955 offset=5733
 <group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
-<region> sample=C5_plain_1.wav seq_position=1 loop_start=78834 loop_end=161845 offset=5733
-<region> sample=C5_plain_2.wav seq_position=2 loop_start=83277 loop_end=191912 offset=5733
+<region> sample=C5_plain_1.wav seq_position=1 loop_start=64129 loop_end=159953 offset=5733
+<region> sample=C5_plain_2.wav seq_position=2 loop_start=64138 loop_end=194437 offset=5733
 <group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
-<region> sample=Cs5_plain_1.wav seq_position=1 loop_start=78838 loop_end=152020 offset=5733
-<region> sample=Cs5_plain_2.wav seq_position=2 loop_start=61097 loop_end=134282 offset=5733
+<region> sample=Cs5_plain_1.wav seq_position=1 loop_start=58953 loop_end=148286 offset=5733
+<region> sample=Cs5_plain_2.wav seq_position=2 loop_start=53773 loop_end=143508 offset=5733
 <group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
-<region> sample=D5_plain_1.wav seq_position=1 loop_start=65534 loop_end=147302 offset=5733
-<region> sample=D5_plain_2.wav seq_position=2 loop_start=78841 loop_end=165183 offset=5733
+<region> sample=D5_plain_1.wav seq_position=1 loop_start=58956 loop_end=152138 offset=5733
+<region> sample=D5_plain_2.wav seq_position=2 loop_start=53775 loop_end=160390 offset=5733
 <group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
-<region> sample=Ds5_plain_1.wav seq_position=1 loop_start=74394 loop_end=176509 offset=5733
-<region> sample=Ds5_plain_2.wav seq_position=2 loop_start=47789 loop_end=132186 offset=5733
+<region> sample=Ds5_plain_1.wav seq_position=1 loop_start=64123 loop_end=166808 offset=5733
+<region> sample=Ds5_plain_2.wav seq_position=2 loop_start=38224 loop_end=193915 offset=5733
 <group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
-<region> sample=E5_plain_1.wav seq_position=1 loop_start=83273 loop_end=162337 offset=5733
-<region> sample=E5_plain_2.wav seq_position=2 loop_start=43357 loop_end=170194 offset=5733
+<region> sample=E5_plain_1.wav seq_position=1 loop_start=64134 loop_end=153026 offset=5733
+<region> sample=E5_plain_2.wav seq_position=2 loop_start=22687 loop_end=167313 offset=5733
 <group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
-<region> sample=F5_plain_1.wav seq_position=1 loop_start=52226 loop_end=130705 offset=5733
-<region> sample=F5_plain_2.wav seq_position=2 loop_start=38920 loop_end=112092 offset=5733
+<region> sample=F5_plain_1.wav seq_position=1 loop_start=53771 loop_end=173101 offset=5733
+<region> sample=F5_plain_2.wav seq_position=2 loop_start=22684 loop_end=127871 offset=5733
 <group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
-<region> sample=Fs5_plain_1.wav seq_position=1 loop_start=83272 loop_end=191851 offset=5733
-<region> sample=Fs5_plain_2.wav seq_position=2 loop_start=74399 loop_end=147580 offset=5733
+<region> sample=Fs5_plain_1.wav seq_position=1 loop_start=17505 loop_end=102976 offset=5733
+<region> sample=Fs5_plain_2.wav seq_position=2 loop_start=17505 loop_end=109932 offset=5733
 <group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
-<region> sample=G5_plain_1.wav seq_position=1 loop_start=61097 loop_end=134274 offset=5733
-<region> sample=G5_plain_2.wav seq_position=2 loop_start=56663 loop_end=164547 offset=5733
+<region> sample=G5_plain_1.wav seq_position=1 loop_start=48591 loop_end=138698 offset=5733
+<region> sample=G5_plain_2.wav seq_position=2 loop_start=27868 loop_end=168992 offset=5733
 <group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
-<region> sample=Gs5_plain_1.wav seq_position=1 loop_start=74404 loop_end=180162 offset=5733
-<region> sample=Gs5_plain_2.wav seq_position=2 loop_start=69963 loop_end=147096 offset=5733
+<region> sample=Gs5_plain_1.wav seq_position=1 loop_start=58954 loop_end=190514 offset=5733
+<region> sample=Gs5_plain_2.wav seq_position=2 loop_start=17504 loop_end=102973 offset=5733
+<master>
+trigger=legato ampeg_attack=0.030 lovel=60 hivel=127
+volume=-61 volume_oncc11=70 amp_random=6 amp_veltrack=100 amp_velcurve_1=0.0080 amp_velcurve_7=0.0105 amp_velcurve_13=0.0131 amp_velcurve_19=0.0158 amp_velcurve_25=0.0188 amp_velcurve_31=0.0220 amp_velcurve_37=0.0255 amp_velcurve_43=0.0294 amp_velcurve_49=0.0337 amp_velcurve_55=0.0384 amp_velcurve_60=0.0427 amp_velcurve_61=0.0449 amp_velcurve_67=0.0586 amp_velcurve_73=0.0738 amp_velcurve_79=0.0906 amp_velcurve_85=0.1092 amp_velcurve_90=0.1262 amp_velcurve_91=0.1313 amp_velcurve_97=0.1636 amp_velcurve_103=0.1994 amp_velcurve_109=0.2388 amp_velcurve_112=0.2600 amp_velcurve_115=0.2854 amp_velcurve_121=0.3401 amp_velcurve_127=0.4000 eq2_type=hshelf eq2_freq=1800 eq2_bw=1 eq2_gain=-7.50 eq2_vel2gain=9.53
+<group> lokey=44 hikey=49 pitch_keycenter=49 seq_length=2
+<region> sample=grit/Cs3_plain_1.wav seq_position=1 loop_start=54333 loop_end=139605 offset=5733
+<region> sample=grit/Cs3_plain_2.wav seq_position=2 loop_start=64656 loop_end=149932 offset=5733
+<group> lokey=50 hikey=50 pitch_keycenter=50 seq_length=2
+<region> sample=grit/D3_plain_1.wav seq_position=1 loop_start=34398 loop_end=119691 offset=5733
+<region> sample=grit/D3_plain_2.wav seq_position=2 loop_start=54281 loop_end=152195 offset=5733
+<group> lokey=51 hikey=51 pitch_keycenter=51 seq_length=2
+<region> sample=grit/Ds3_plain_1.wav seq_position=1 loop_start=54230 loop_end=147777 offset=5733
+<region> sample=grit/Ds3_plain_2.wav seq_position=2 loop_start=49066 loop_end=134394 offset=5733
+<group> lokey=52 hikey=52 pitch_keycenter=52 seq_length=2
+<region> sample=grit/E3_plain_1.wav seq_position=1 loop_start=64514 loop_end=149869 offset=5733
+<region> sample=grit/E3_plain_2.wav seq_position=2 loop_start=34398 loop_end=139280 offset=5733
+<group> lokey=53 hikey=53 pitch_keycenter=53 seq_length=2
+<region> sample=grit/F3_plain_1.wav seq_position=1 loop_start=34398 loop_end=119759 offset=5733
+<region> sample=grit/F3_plain_2.wav seq_position=2 loop_start=34398 loop_end=126328 offset=5733
+<group> lokey=54 hikey=54 pitch_keycenter=54 seq_length=2
+<region> sample=grit/Fs3_plain_1.wav seq_position=1 loop_start=54098 loop_end=143732 offset=5733
+<region> sample=grit/Fs3_plain_2.wav seq_position=2 loop_start=59266 loop_end=190617 offset=5733
+<group> lokey=55 hikey=55 pitch_keycenter=55 seq_length=2
+<region> sample=grit/G3_plain_1.wav seq_position=1 loop_start=34398 loop_end=193929 offset=5733
+<region> sample=grit/G3_plain_2.wav seq_position=2 loop_start=34398 loop_end=192124 offset=5733
+<group> lokey=56 hikey=56 pitch_keycenter=56 seq_length=2
+<region> sample=grit/Gs3_plain_1.wav seq_position=1 loop_start=64360 loop_end=194547 offset=5733
+<region> sample=grit/Gs3_plain_2.wav seq_position=2 loop_start=48842 loop_end=134213 offset=5733
+<group> lokey=57 hikey=57 pitch_keycenter=57 seq_length=2
+<region> sample=grit/A3_plain_1.wav seq_position=1 loop_start=59152 loop_end=167594 offset=5733
+<region> sample=grit/A3_plain_2.wav seq_position=2 loop_start=53981 loop_end=147791 offset=5733
+<group> lokey=58 hikey=58 pitch_keycenter=58 seq_length=2
+<region> sample=grit/As3_plain_1.wav seq_position=1 loop_start=59121 loop_end=190615 offset=5733
+<region> sample=grit/As3_plain_2.wav seq_position=2 loop_start=64298 loop_end=160035 offset=5733
+<group> lokey=59 hikey=59 pitch_keycenter=59 seq_length=2
+<region> sample=grit/B3_plain_1.wav seq_position=1 loop_start=34398 loop_end=144575 offset=5733
+<region> sample=grit/B3_plain_2.wav seq_position=2 loop_start=34398 loop_end=177616 offset=5733
+<group> lokey=60 hikey=60 pitch_keycenter=60 seq_length=2
+<region> sample=grit/C4_plain_1.wav seq_position=1 loop_start=34398 loop_end=119852 offset=5733
+<region> sample=grit/C4_plain_2.wav seq_position=2 loop_start=34398 loop_end=137220 offset=5733
+<group> lokey=61 hikey=61 pitch_keycenter=61 seq_length=2
+<region> sample=grit/Cs4_plain_1.wav seq_position=1 loop_start=59032 loop_end=144470 offset=5733
+<region> sample=grit/Cs4_plain_2.wav seq_position=2 loop_start=59033 loop_end=144469 offset=5733
+<group> lokey=62 hikey=62 pitch_keycenter=62 seq_length=2
+<region> sample=grit/D4_plain_1.wav seq_position=1 loop_start=53826 loop_end=147685 offset=5733
+<region> sample=grit/D4_plain_2.wav seq_position=2 loop_start=34398 loop_end=146121 offset=5733
+<group> lokey=63 hikey=63 pitch_keycenter=63 seq_length=2
+<region> sample=grit/Ds4_plain_1.wav seq_position=1 loop_start=34398 loop_end=132196 offset=5733
+<region> sample=grit/Ds4_plain_2.wav seq_position=2 loop_start=64152 loop_end=153018 offset=5733
+<group> lokey=64 hikey=64 pitch_keycenter=64 seq_length=2
+<region> sample=grit/E4_plain_1.wav seq_position=1 loop_start=34398 loop_end=132997 offset=5733
+<region> sample=grit/E4_plain_2.wav seq_position=2 loop_start=34398 loop_end=140758 offset=5733
+<group> lokey=65 hikey=65 pitch_keycenter=65 seq_length=2
+<region> sample=grit/F4_plain_1.wav seq_position=1 loop_start=34398 loop_end=119887 offset=5733
+<region> sample=grit/F4_plain_2.wav seq_position=2 loop_start=53772 loop_end=177270 offset=5733
+<group> lokey=66 hikey=66 pitch_keycenter=66 seq_length=2
+<region> sample=grit/Fs4_plain_1.wav seq_position=1 loop_start=64135 loop_end=159968 offset=5733
+<region> sample=grit/Fs4_plain_2.wav seq_position=2 loop_start=64137 loop_end=153049 offset=5733
+<group> lokey=67 hikey=67 pitch_keycenter=67 seq_length=2
+<region> sample=grit/G4_plain_1.wav seq_position=1 loop_start=58950 loop_end=163568 offset=5733
+<region> sample=grit/G4_plain_2.wav seq_position=2 loop_start=34398 loop_end=178729 offset=5733
+<group> lokey=68 hikey=68 pitch_keycenter=68 seq_length=2
+<region> sample=grit/Gs4_plain_1.wav seq_position=1 loop_start=64136 loop_end=194427 offset=5733
+<region> sample=grit/Gs4_plain_2.wav seq_position=2 loop_start=64135 loop_end=156517 offset=5733
+<group> lokey=69 hikey=69 pitch_keycenter=69 seq_length=2
+<region> sample=grit/A4_plain_1.wav seq_position=1 loop_start=58949 loop_end=175109 offset=5733
+<region> sample=grit/A4_plain_2.wav seq_position=2 loop_start=64129 loop_end=156536 offset=5733
+<group> lokey=70 hikey=70 pitch_keycenter=70 seq_length=2
+<region> sample=grit/As4_plain_1.wav seq_position=1 loop_start=64124 loop_end=156450 offset=5733
+<region> sample=grit/As4_plain_2.wav seq_position=2 loop_start=34398 loop_end=131448 offset=5733
+<group> lokey=71 hikey=71 pitch_keycenter=71 seq_length=2
+<region> sample=grit/B4_plain_1.wav seq_position=1 loop_start=34398 loop_end=119849 offset=5733
+<region> sample=grit/B4_plain_2.wav seq_position=2 loop_start=34398 loop_end=119848 offset=5733
+<group> lokey=72 hikey=72 pitch_keycenter=72 seq_length=2
+<region> sample=grit/C5_plain_1.wav seq_position=1 loop_start=64129 loop_end=159953 offset=5733
+<region> sample=grit/C5_plain_2.wav seq_position=2 loop_start=64138 loop_end=194437 offset=5733
+<group> lokey=73 hikey=73 pitch_keycenter=73 seq_length=2
+<region> sample=grit/Cs5_plain_1.wav seq_position=1 loop_start=58953 loop_end=148286 offset=5733
+<region> sample=grit/Cs5_plain_2.wav seq_position=2 loop_start=53773 loop_end=143508 offset=5733
+<group> lokey=74 hikey=74 pitch_keycenter=74 seq_length=2
+<region> sample=grit/D5_plain_1.wav seq_position=1 loop_start=58956 loop_end=152138 offset=5733
+<region> sample=grit/D5_plain_2.wav seq_position=2 loop_start=53775 loop_end=160390 offset=5733
+<group> lokey=75 hikey=75 pitch_keycenter=75 seq_length=2
+<region> sample=grit/Ds5_plain_1.wav seq_position=1 loop_start=64123 loop_end=166808 offset=5733
+<region> sample=grit/Ds5_plain_2.wav seq_position=2 loop_start=38224 loop_end=193915 offset=5733
+<group> lokey=76 hikey=76 pitch_keycenter=76 seq_length=2
+<region> sample=grit/E5_plain_1.wav seq_position=1 loop_start=64134 loop_end=153026 offset=5733
+<region> sample=grit/E5_plain_2.wav seq_position=2 loop_start=34398 loop_end=179024 offset=5733
+<group> lokey=77 hikey=77 pitch_keycenter=77 seq_length=2
+<region> sample=grit/F5_plain_1.wav seq_position=1 loop_start=53771 loop_end=173101 offset=5733
+<region> sample=grit/F5_plain_2.wav seq_position=2 loop_start=34398 loop_end=139585 offset=5733
+<group> lokey=78 hikey=78 pitch_keycenter=78 seq_length=2
+<region> sample=grit/Fs5_plain_1.wav seq_position=1 loop_start=34398 loop_end=119869 offset=5733
+<region> sample=grit/Fs5_plain_2.wav seq_position=2 loop_start=34398 loop_end=126825 offset=5733
+<group> lokey=79 hikey=79 pitch_keycenter=79 seq_length=2
+<region> sample=grit/G5_plain_1.wav seq_position=1 loop_start=48591 loop_end=138698 offset=5733
+<region> sample=grit/G5_plain_2.wav seq_position=2 loop_start=34398 loop_end=175522 offset=5733
+<group> lokey=80 hikey=85 pitch_keycenter=80 seq_length=2
+<region> sample=grit/Gs5_plain_1.wav seq_position=1 loop_start=58954 loop_end=190514 offset=5733
+<region> sample=grit/Gs5_plain_2.wav seq_position=2 loop_start=34398 loop_end=119867 offset=5733

@@ -29,7 +29,7 @@
  "// grit_soft_pct": "how much of all this the soft recordings get",
  "grit_soft_pct": 75,
  "// grit_by_velocity": "how much of all this a note gets, in % at each velocity",
- "grit_by_velocity": [[1, 2], [60, 8], [90, 18], [112, 30], [127, 40]],
+ "grit_by_velocity": [[1, 2], [60, 8], [90, 24], [112, 44], [127, 60]],
  "// grit_expression_db": "how much further CC 11 turns the grit down than the note, from its top to its bottom",
  "grit_expression_db": 30,
  "// grit_random_db": "how far apart the least and the most grit are that the same note can get",
